@@ -41,7 +41,7 @@ jobs:
           cmp assets/projecten.icns "$app/Contents/Resources/projecten.icns"
           cmp content/icon.svg "$app/Contents/Resources/app/content/icon.svg"
           test -L "readback/Projecten/Programma’s"
-      - name: Controleer projecten, de updateknop en de openbare Mac-download
+      - name: Controleer werkmap, smalle vensters en de openbare Mac-download
         run: |
           set -euo pipefail
           curl -fsSL --retry 3 https://github.com/erwinblom/werkplaats-projecten/releases/download/v0.1.0-proef/projecten-0.1.0-mac-arm64-proef.zip -o old.zip

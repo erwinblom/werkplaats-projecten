@@ -23,6 +23,7 @@ werkplaats-balk #werkmap-home:focus-visible {outline:2px solid #c51d17;outline-o
   werkplaats-balk .pane-controls #persistent-status {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 @media(max-width:660px){
+  werkplaats-balk #werkmap-home[slot="context"] {display:none}
   werkplaats-balk #werkmap-home {display:flex; width:100%; max-width:none; height:35px; margin:0; border-bottom:1px solid #ddd; padding:0 12px}
   werkplaats-balk #werkmap-home::after {display:none}
   #muur-app .muur-header {top:79px}
