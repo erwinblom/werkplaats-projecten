@@ -16,6 +16,10 @@ async function start(){
  ipcMain.on('projecten-read',event=>{try{if(!allowed(event))throw Error('Geen toegang.');event.returnValue={ok:true,state:store.read()}}catch(e){event.returnValue={ok:false,error:e.message}}});
  ipcMain.on('projecten-write',(event,state)=>{try{if(!allowed(event))throw Error('Geen toegang.');store.write(state);event.returnValue={ok:true}}catch(e){event.returnValue={ok:false,error:e.message}}});
  ipcMain.on('projecten-restore',(event,state)=>{try{if(!allowed(event))throw Error('Geen toegang.');store.restore(state);event.returnValue={ok:true}}catch(e){event.returnValue={ok:false,error:e.message}}});
+ ipcMain.handle('projecten-reveal',async event=>{
+  if(!allowed(event)||event.senderFrame!==window.webContents.mainFrame)return false;
+  return (await shell.openPath(path.dirname(store.file)))==='';
+ });
  ipcMain.on('projecten-location',event=>{event.returnValue=allowed(event)?store.file:''});
  const content=path.join(__dirname,'content'),binary=path.join(__dirname,'bin','gh');auth=createAuth({binary,dataDir:app.getPath('userData')});server=makeServer(content,undefined,{auth,repo:config.repo,version:config.version,updates:()=>createUpdates({id:config.id,repo:config.repo,version:config.version,downloads:app.getPath('downloads')})});
  const port=test?0:config.port;await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolve)});const origin='http://127.0.0.1:'+server.address().port;

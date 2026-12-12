@@ -1,0 +1,29 @@
+werkplaats-balk #werkmap-home {
+  box-sizing:border-box; display:inline-flex; align-items:center; gap:7px; cursor:pointer;
+  font:normal 13px/1.3 Arial,sans-serif!important; text-transform:none; letter-spacing:normal;
+  background:transparent; color:#595959; box-shadow:none; border:0; border-radius:0;
+  padding:0 10px; height:32px; min-height:0; min-width:0; max-width:min(36vw,410px);
+  margin:0 6px 0 0; white-space:nowrap; text-align:left;
+}
+werkplaats-balk #werkmap-home::after {content:"";height:18px;border-right:1px solid #ddd;margin-left:10px}
+werkplaats-balk #werkmap-home bdi {font:inherit; font-weight:600; color:#171717; white-space:pre; overflow:hidden; text-overflow:ellipsis}
+werkplaats-balk #werkmap-home[data-active=false] bdi {font-weight:400;color:#555}
+werkplaats-balk #werkmap-home:hover {color:#111;background:#f2f2f2}
+werkplaats-balk #werkmap-home:focus-visible {outline:2px solid #c51d17;outline-offset:1px}
+#werkmap-info {text-align:left; padding:0 0 14px; margin:0 0 14px; border-bottom:1px solid #ddd; overflow-wrap:anywhere; color:#181818}
+#werkmap-info .wm-title {display:flex;align-items:center;gap:7px;color:#555;font:500 14px/1.5 system-ui,sans-serif}
+#werkmap-home svg,#werkmap-info svg {display:block;width:18px;height:18px;flex:none}
+#werkmap-info bdi {display:block;font:650 19px/1.25 system-ui,sans-serif;letter-spacing:-.02em;margin-top:5px;white-space:pre-wrap}
+#werkmap-info .wm-note {font:14px/1.45 system-ui,sans-serif;color:#555;margin:4px 0 10px;white-space:pre-wrap;user-select:text}
+#werkmap-info p {margin:8px 0 0;font:14px/1.4 system-ui,sans-serif}
+#werkmap-info p:empty {display:none}
+@media(min-width:661px) and (max-width:920px){
+  werkplaats-balk #werkmap-home {max-width:31vw}
+  werkplaats-balk #werkmap-home span {display:none}
+  werkplaats-balk .pane-controls #persistent-status {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(max-width:660px){
+  werkplaats-balk #werkmap-home {display:flex; width:100%; max-width:none; height:35px; margin:0; border-bottom:1px solid #ddd; padding:0 12px}
+  werkplaats-balk #werkmap-home::after {display:none}
+  #muur-app .muur-header {top:79px}
+}
