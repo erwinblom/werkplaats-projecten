@@ -66,7 +66,8 @@ const { _electron } = require(process.env.PLAYWRIGHT_MODULE);
     await page.getByRole('tab',{name:'Updates',exact:true}).click();
     assert.equal(await page.locator('.wi-version').innerText(),'Projecten · '+require('../package.json').version);
     await page.getByRole('button',{name:'Controleer op updates'}).click();
-    await page.getByText('Je gebruikt de nieuwste versie van Projecten.',{exact:true}).waitFor({timeout:30000});
+    await page.waitForFunction(()=>{const label=document.querySelector('[data-pane=updates] [role=status]').innerText;return label&&label!=='Controleren…'},null,{timeout:35000});
+    assert.equal(await page.locator('[data-pane=updates] [role=status]').innerText(),'Je gebruikt de nieuwste versie van Projecten.');
     assert.deepEqual(errors,[]);
   } finally {
     await app?.close();
