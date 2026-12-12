@@ -1,0 +1,15 @@
+'use strict';
+// Like TEAM, an app-owned gh sign-in uses a separate 0700 HOME/config and never touches the person's gh login.
+const fs=require('node:fs'),path=require('node:path'),{spawn}=require('node:child_process'),{stripVTControlCharacters}=require('node:util');
+function createAuth({binary,dataDir,spawnImpl=spawn}){
+ const home=path.join(dataDir,'github','home'),config=path.join(dataDir,'github','config');let attempt=null,last=null;
+ const passed=['PATH','LANG','LC_ALL','HTTPS_PROXY','https_proxy','HTTP_PROXY','http_proxy','NO_PROXY','no_proxy','ALL_PROXY','all_proxy','SSL_CERT_FILE','SSL_CERT_DIR','TMPDIR'];
+ function env(){for(const dir of [home,config,path.join(home,'.run')])fs.mkdirSync(dir,{recursive:true,mode:0o700});const e={};for(const k of passed)if(process.env[k])e[k]=process.env[k];return {...e,HOME:home,GH_CONFIG_DIR:config,XDG_CONFIG_HOME:path.join(home,'.config'),XDG_RUNTIME_DIR:path.join(home,'.run'),DBUS_SESSION_BUS_ADDRESS:'unix:path='+path.join(home,'.run/no-bus'),GH_NO_UPDATE_NOTIFIER:'1',GH_TELEMETRY:'false',DO_NOT_TRACK:'1',GH_PROMPT_DISABLED:'1',GH_SPINNER_DISABLED:'1',NO_COLOR:'1',GIT_CONFIG_NOSYSTEM:'1'};}
+ function signedIn(){try{const text=fs.readFileSync(path.join(config,'hosts.yml'),'utf8');return /^github\.com:\s*$/m.test(text)&&/^\s+oauth_token:\s*\S+/m.test(text);}catch{return false;}}
+ function status(){if(attempt)return {state:attempt.code?'signing-in':'starting',...(attempt.code?{code:attempt.code,url:'https://github.com/login/device'}:{})};return {state:signedIn()?'signed-in':'signed-out',...(last?{message:last}:{})};}
+ function start(){if(attempt)return status();if(status().state==='signed-in')return status();last=null;const a={code:null,output:'',child:null},args=['auth','login','--hostname','github.com','--git-protocol','https','--web','--insecure-storage','--clipboard=false'];attempt=a;try{const child=spawnImpl(binary,args,{env:env(),stdio:['ignore','pipe','pipe']});a.child=child;const receive=chunk=>{if(a.output.length<65536)a.output+=stripVTControlCharacters(String(chunk)).slice(0,65536-a.output.length);const code=/one-time code(?: \(|: )([A-Z0-9]{4}-[A-Z0-9]{4})\b/i.exec(a.output)?.[1];const url=/https:\/\/github\.com\/login\/device(?:\s|$)/i.test(a.output);if(code&&url)a.code=code.toUpperCase();};child.stdout.on('data',receive);child.stderr.on('data',receive);child.once('error',()=>{if(attempt===a){attempt=null;last='GitHub aanmelden kon niet starten.';}});child.once('close',code=>{if(attempt!==a)return;attempt=null;if(code!==0||!signedIn())last='Aanmelden is niet voltooid. Probeer opnieuw.';});}catch{attempt=null;last='GitHub aanmelden kon niet starten.';}return status();}
+ function cancel(){if(attempt){const a=attempt;attempt=null;a.child?.kill();last='Aanmelden geannuleerd.';}return status();}
+ function disconnect(){if(attempt)cancel();fs.rmSync(config,{recursive:true,force:true});last='GitHub is ontkoppeld voor deze tool.';return status();}
+ return {env,status,start,cancel,disconnect,binary};
+}
+module.exports={createAuth};

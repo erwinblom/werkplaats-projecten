@@ -1,0 +1,63 @@
+dialog.wp-instellingen {
+  box-sizing:border-box; position:fixed; inset:0; margin:auto; width:min(480px,calc(100vw - 24px));
+  height:fit-content; max-height:calc(100dvh - 32px); padding:18px; overflow:auto;
+  color:#202020; background:#f6f5f2; border:1px solid #bbb; border-radius:0;
+  box-shadow:0 6px 24px #0002; font:15px/1.45 system-ui,sans-serif; text-align:left;
+}
+dialog.wp-instellingen::backdrop {background:#0005}
+dialog.wp-instellingen:not([open]),dialog.wp-instellingen [hidden] {display:none!important}
+dialog.wp-instellingen .wi-head,dialog.wp-instellingen .wi-tabs,dialog.wp-instellingen .wi-save,dialog.wi-prompt form {
+  position:static; display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0; padding:0; min-height:0; background:none; border:none;
+}
+dialog.wp-instellingen .wi-head {justify-content:space-between;margin-bottom:12px}
+dialog.wp-instellingen h2 {font:650 20px/1.25 system-ui,sans-serif; margin:0;color:inherit}
+dialog.wp-instellingen button {width:auto;min-height:32px;margin:0;padding:4px 9px;border:1px solid #aaa;border-radius:0;background:#fff;color:#202020;font:inherit;cursor:pointer}
+dialog.wp-instellingen button:disabled {opacity:.45;cursor:default}
+dialog.wp-instellingen .wi-head button,dialog.wp-instellingen .wi-tabs button {border:0;background:none}
+dialog.wp-instellingen .wi-tabs {gap:12px;border-bottom:1px solid #ccc}
+dialog.wp-instellingen .wi-tabs button {border-bottom:2px solid transparent;padding:4px 1px}
+dialog.wp-instellingen .wi-tabs button[aria-selected=true] {border-bottom-color:currentColor;font-weight:600}
+dialog.wp-instellingen .wi-content {background:white;padding:14px;margin-top:12px}
+dialog.wp-instellingen .wi-content label {display:block;text-align:left;font:500 14px/1.5 system-ui,sans-serif;margin:8px 0 4px;color:#202020}
+dialog.wp-instellingen .wi-content :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {display:block;box-sizing:border-box;width:100%;margin:4px 0 8px;padding:7px;border:1px solid #bdbdbd;border-radius:0;background:#f4f4f4;color:#202020;font:inherit}
+dialog.wp-instellingen .wi-content input[type=color] {width:52px;height:34px;padding:2px}
+dialog.wp-instellingen .wi-save {justify-content:flex-end;background:white;padding:0 14px 12px}
+dialog.wp-instellingen .wi-save span {flex:1}
+dialog.wp-instellingen .wi-intro,dialog.wp-instellingen .wi-version {display:block;margin:0 0 12px;font-size:14px;color:#555}
+dialog.wp-instellingen :focus-visible {outline:2px solid #385989;outline-offset:2px}
+button[data-werkplaats-instellingen] {
+  flex:none; width:auto; height:auto; min-height:32px; border:0; border-radius:0; padding:4px 8px;
+  color:inherit; background:transparent; font:500 15px/1.45 system-ui,sans-serif;
+  text-decoration:underline; text-underline-offset:3px; cursor:pointer;
+}
+
+dialog.wp-instellingen [role=tabpanel] {min-width:0}
+dialog.wp-instellingen #team-feedback,dialog.wp-instellingen #contribution-dialog {
+  box-sizing:border-box;width:auto;max-height:none;overflow:visible;padding:0;border:0;border-radius:0;font:inherit;color:inherit
+}
+
+dialog.wp-instellingen {text-transform:none;letter-spacing:normal;font-weight:400;text-shadow:none}
+dialog.wp-instellingen * {box-sizing:border-box}
+dialog.wp-instellingen :is(p,fieldset,details,summary) {font:inherit;color:inherit;letter-spacing:normal;text-transform:none}
+dialog.wp-instellingen p {margin:8px 0}
+dialog.wp-instellingen p:empty {display:none}
+dialog.wp-instellingen .wi-intro,dialog.wp-instellingen .wi-version {margin:0 0 12px;font-size:14px;color:#555}
+.wi-feedback .wi-actions,.wi-feedback .wi-kinds {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wi-feedback button[aria-pressed=true] {background:#eee}
+.wi-feedback details {margin:12px 0}
+.wi-feedback fieldset {border:0;padding:0;margin:0;min-width:0}
+.wi-feedback img {max-width:100%;max-height:192px;object-fit:contain}
+.wi-feedback article {border-top:1px solid #ccc;padding:12px 0}
+.wi-feedback .wi-sr {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+dialog.wp-instellingen .wi-feedback .wi-kinds label {display:flex;align-items:center;gap:5px;font-weight:400}
+dialog.wp-instellingen .wi-kinds input {appearance:auto;width:auto;height:auto;margin:0}
+dialog.wp-instellingen .wi-feedback summary {cursor:pointer}
+
+dialog.wp-instellingen {color-scheme:light;accent-color:#385989}
+dialog.wp-instellingen input[type=file]::file-selector-button {
+  appearance:none;font:inherit;line-height:20px;margin:0 6px 0 0;padding:1px 5px;
+  color:#202020;background:#eee;border:1px solid #aaa;border-radius:2px;
+}
+dialog.wp-instellingen .wi-feedback [data-question] {display:block}
+
+.wp-instellingen .wi-maker{display:block;color:#555;font:12px/1.4 Arial,Helvetica,sans-serif;margin-top:3px}.wp-instellingen .wi-head h2{margin-bottom:0}

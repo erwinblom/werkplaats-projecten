@@ -1,2 +1,53 @@
-# werkplaats-projecten
-Je projecten, taken, materiaal, besluiten en planning op één plek. Een lokale FMT Werkplaats-app, gemaakt met AI om zelf verder op te bouwen.
+# Projecten
+
+Je projecten, taken, materiaal, besluiten en planning op één plek. Maak een project, kies je volgende stap en pak na een onderbreking snel de draad op.
+
+Ik maakte dit met AI omdat ik het zelf nodig had. Ik ben geen programmeur en geen designer. Door mijn tools te delen wil ik laten zien wat er nu mogelijk is en je inspireren om zelf aan de slag te gaan. Gebruik dit als vertrekpunt: bouw erop voort en maak het naar je eigen maat.
+
+## Beginnen op de Mac
+
+Download het Mac-pakket van de GitHub Releases-pagina, pak de ZIP uit en sleep Projecten.app naar Programma’s. Open Projecten. Je begint met een leeg overzicht, zonder voorbeeldprojecten. De app is voor Apple Silicon (M1 of nieuwer); Intel en Windows zijn niet getest. Geen abonnement, API-sleutel of account nodig voor je projectwerk.
+
+De eerste uitgave is lokaal ondertekend, niet door Apple genotariseerd. De beveiligingsmelding en echte installatie na een internetdownload zijn afzonderlijke controles; zie de uitgavenotities. De app schakelt geen beveiliging uit.
+
+1. Kies **Nieuw project**, geef een naam en beschrijf het gewenste resultaat.
+2. Voeg bij **Taken** je eerste handeling toe. Via Details kun je toelichting, planning en bijbehorend materiaal kiezen.
+3. Voeg bij **Materiaal** notities, links of bestanden toe. Bijlagen mogen elk maximaal 20 MB zijn; de totale werkplek maximaal 150 MB.
+4. Bewaar belangrijke keuzes bij **Besluiten**. Werk op Overzicht je actuele stand bij.
+5. Bij **Planning** staan geplande taken, mijlpalen, afspraken en deadlines. Je geplande werkdag en je deadline zijn aparte datums.
+
+Alles wordt direct lokaal bewaard. **Bewaard** verschijnt pas na bevestiging van de opslag. Sluit en open de app: je projecten blijven aanwezig. Via Bewerken kun je een project aanpassen of naar de prullenbak verplaatsen. Instellingen → Werkplek → Prullenbak zet het terug.
+
+## Bewaren, meenemen en herstellen
+
+De Mac-app schrijft in `~/Library/Application Support/FMT Projecten/projecten.json`. De vorige geslaagde versie staat naast dit bestand als `projecten.vorige.json`. Dit is een lokale herstelkopie; geen onafhankelijke back-up.
+
+Kies **Instellingen → Werkplek → Maak reservekopie**. Het JSON-bestand bevat alle projecten, bijlagen, instellingen en de prullenbak. Bewaar dit op een andere veilige plek. Via **Zet reservekopie terug** kun je zo’n bestand openen. De app controleert het formaat en vraagt vóór vervanging om bevestiging. Maak eerst een reservekopie van je huidige gegevens. Een ongeldige import wijzigt je werkplek niet.
+
+**Exporteren** bij een project maakt leesbare Markdown. Voor volledige overdracht inclusief bijlagen gebruik je de reservekopie. Verwijderde losse onderdelen zijn alleen terug te halen uit een eerdere reservekopie of de vorige lokale versie. Een project in de prullenbak kun je direct terugzetten.
+
+Geen automatische synchronisatie, gedeelde accounts of koppeling met Schrijven, Doen of externe agenda’s. Gebruik op een tweede computer dezelfde reservekopie; werk niet tegelijk aan twee verschillende kopieën als je één actuele stand wilt houden.
+
+## Instellingen
+
+Links in de bovenbalk staan het icoon en Projecten. Rechts staat het tandwiel voor **Instellingen**. Werkwijze kiest je startpagina. Werkplek bevat naam, omschrijving, logo, kleur en reservekopieën. Opslaan bevestigt de wijzigingen; bij sluiten met onbewaarde wijzigingen kun je verder bewerken of ze verwerpen. De eigen stijl is alleen voor de app, niet voor je exports.
+
+Feedback en Updates gebruiken dezelfde bediening als de andere Werkplaats-tools. Ze hebben internet nodig. Voor privéfeedback is toegang tot de privéfeedback-repository en een eigen GitHub-aanmelding nodig. Zonder die toegang blijft projectwerk gewoon werken; een fout blijft in het instellingenvenster zichtbaar. Updates worden pas aangeboden nadat een release met passende installatie en GitHub-controlesom is gepubliceerd. De app controleert de download op SHA-256 en vervangt zichzelf niet automatisch.
+
+## Broncode gebruiken
+
+De map `content` bevat HTML, CSS en JavaScript zonder externe browserbibliotheken. Je kunt `content/index.html` rechtstreeks in een recente Chrome openen. Gegevens blijven dan in die browser en bij dat pad. Maak reservekopieën; bij het wissen van browsergegevens verdwijnen ze. Gebruik de Mac-app voor een vaste bestandsopslag.
+
+Bouwen op macOS: installeer Node.js en npm, Python 3 en de officiële GitHub CLI. Voer `npm install` uit (Electron is vastgezet op 45.2.3). Zet de officiële Apple Silicon `gh`-binary in `bin/gh` of gebruik `GH_BINARY=/volledig/pad/naar/gh npm run build:mac`. `npm test` controleert opslag en import. `npm run build:mac` maakt `dist/Projecten.app` met eigen icoon en lokale handtekening. De bouw gebruikt alleen de opgesomde distributiebestanden; je eigen profiel gaat niet mee. De meegeleverde PNG is de icoonbron voor alle maten; SVG en de Swift-renderer zijn bewaard voor aanpassingen.
+
+## Aanpassen met ChatGPT of Claude
+
+Maak eerst een kopie van het volledige bronpakket. Open een nieuwe chat of lokale AI-werkomgeving, geef de bestanden en deze handleiding en vraag één wijziging tegelijk. Een gewone chat wijzigt je lokale bestanden niet vanzelf; neem de gewijzigde bestanden terug en bouw/open die kopie. Test daarna project maken, taak afronden, bewaren en opnieuw openen.
+
+> Dit is het volledige bronpakket van een tool die ik naar mijn eigen smaak wil aanpassen. Ik ben geen programmeur. Lees eerst de bestanden en de handleiding. Mijn eerste wens is: [één concrete wijziging, met wat gelijk moet blijven]. Maak de kleinste passende wijziging. Werk in een aparte projectkopie als je lokale bestanden kunt bewerken; lever anders het complete gewijzigde project als download en noem welke bestanden veranderden. Help me stap voor stap bouwen of starten op mijn eigen computer. Behoud bestaande functies, licenties en mijn gegevens. Publiceer of verstuur niets. Vertel wat je daadwerkelijk hebt getest en wat ik zelf moet controleren.
+
+Als het vastloopt: geef de volledige foutmelding en de naam van de stap aan je AI. Stuur geen persoonlijke projecten of aanmeldgegevens mee. Een mislukte download? Vraag voor een kleine wijziging exact welke tekst je in welk bestand moet vervangen. Meld bugs op de Issues-pagina van de repository wanneer die openbaar beschikbaar is. Er is geen verplichte bijdrage of ondersteuningsbelofte.
+
+## Vrijheid en grenzen
+
+Code en documentatie: MIT, zie LICENSE. Het FMT-merk heeft aparte voorwaarden in MERKEN.md. Electron-, Chromium- en GitHub CLI-notices zijn meegeleverd. Je mag verder bouwen en hoeft je wijzigingen niet terug te sturen. Gegevens blijven op jouw computer; feedback verstuurt alleen wat je zelf invult en bevestigt. De eerste versie is een zelfstandige lokale app. Geteste routes en resterende controles staan in de uitgavenotities.
