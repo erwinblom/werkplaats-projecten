@@ -1,0 +1,61 @@
+name: Projecten 0.2.1 voor Apple Silicon
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/projecten-0.2.1.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: projecten-0-2-1
+jobs:
+  mac:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Controleer opslag en bouw de Mac-app
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          npm test
+          for f in content/*.js; do node --check "$f"; done
+          npm install --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund playwright-core@1.61.1
+          curl -fsSL --retry 3 https://github.com/electron/electron/releases/download/v45.2.3/electron-v45.2.3-darwin-arm64.zip -o electron.zip
+          echo "4d7c429064087a47b855d9bd06c76ead4819b7f02b385de232d4a5c37ecef55f  electron.zip" | shasum -a 256 -c -
+          ditto -x -k electron.zip runtime
+          cp runtime/LICENSES.chromium.html CHROMIUM-LICENSES.html
+          curl -fsSL --retry 3 https://github.com/cli/cli/releases/download/v2.102.1/gh_2.102.1_macOS_arm64.zip -o gh.zip
+          echo "08bfef98b50c553df122bb34ee8dcf415cae7d3b108891488964a0df07aa2aeb  gh.zip" | shasum -a 256 -c -
+          ditto -x -k gh.zip cli
+          GH_BINARY="$PWD/cli/gh_2.102.1_macOS_arm64/bin/gh" ELECTRON_APP="$PWD/runtime/Electron.app" npm run build:mac
+          python3 scripts/package.py
+          ditto -x -k releases/projecten-0.2.1-mac-arm64-proef.zip readback
+          app=readback/Projecten/Projecten.app
+          codesign --verify --deep --strict "$app"
+          cmp assets/projecten.icns "$app/Contents/Resources/projecten.icns"
+          cmp content/icon.svg "$app/Contents/Resources/app/content/icon.svg"
+          test -L "readback/Projecten/Programma’s"
+      - name: Controleer een bestaand en een nieuw project in een aparte werkplek
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/erwinblom/werkplaats-projecten/releases/download/v0.1.0-proef/projecten-0.1.0-mac-arm64-proef.zip -o old.zip
+          echo "a6e7f75c2bf21389b82ac025c582bf9e0020fe5ed78a0d46281608638aaa2d3b  old.zip" | shasum -a 256 -c -
+          ditto -x -k old.zip old
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/tools/node_modules/playwright-core" node test/mac.cjs old/Projecten/Projecten.app/Contents/MacOS/Electron readback/Projecten/Projecten.app/Contents/MacOS/Electron
+      - name: Publiceer en controleer beide downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd releases
+          tag=v0.2.1-proef
+          gh release create "$tag" *.zip *.sha256.txt --target "$GITHUB_SHA" --prerelease --title "Projecten 0.2.1 · Mac met Apple Silicon" --notes "Kies de Mac-zip, pak hem uit en sleep Projecten naar Programma’s. Betere regelafbreking op kleine schermen. Nieuw overzicht met de volgende stap, voortgang en planning. Kies per project een symbool en wissel tussen lijst en kaarten. Alleen de naam is verplicht. Bestaande projecten blijven lokaal. Maak voor een update een reservekopie via Instellingen → Werkplek. Lokaal ondertekend, zonder Apple-notarisatie."
+          gh release download "$tag" -D controle
+          cd controle
+          for file in *.sha256.txt; do shasum -a 256 -c "$file"; done

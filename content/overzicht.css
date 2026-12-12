@@ -98,3 +98,10 @@
  .route select{font-size:15px}
  .marks{display:grid;grid-template-columns:repeat(4,1fr)}.marks label{width:100%}
 }
+.desk,#modal{overflow-wrap:anywhere}
+.desk :is(.projectheader,.identity-piece,.identity-piece>div,.planning-filter,.month-nav,.taskrow label,.taskrow button,.nextbox>div,.twocol>*,.agenda-info,.sectionhead>div){min-width:0;max-width:100%}
+.desk .projectheader{grid-template-columns:minmax(0,1fr) auto}
+.desk .taskrow label,.desk .taskrow button,.desk .nextbox h2,.desk .materialrow{white-space:normal;overflow-wrap:anywhere}
+.desk .planning-filter{width:min(230px,100%)}
+.desk .projecttools,.desk .month-nav{flex-wrap:wrap}
+@media(max-width:850px){.desk .projectheader{display:flex;flex-direction:column}.desk .taskrow{display:flex;flex-wrap:wrap;align-items:center}.desk .taskrow label{flex:1;min-width:140px}}
