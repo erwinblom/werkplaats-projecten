@@ -21,17 +21,7 @@ function makeServer(root,request=github,options={}){root=path.resolve(root);cons
    const origin=req.headers.origin,site=req.headers['sec-fetch-site'];if((origin&&origin!=='http://'+address)||(site&&site!=='same-origin')||(req.method==='POST'&&origin!=='http://'+address))return send(403,{error:'Ongeldige herkomst.'});
    if(!options.updates||!['GET','POST'].includes(req.method))return send(404,{error:'Updatecontrole niet beschikbaar.'});
    let input={};if(req.method==='POST'){if(!(req.headers['content-type']||'').startsWith('application/json'))return send(415,{error:'Ongeldig formaat.'});let raw='';for await(const chunk of req){raw+=chunk;if(Buffer.byteLength(raw)>256)return send(413,{error:'Ongeldige versie.'});}try{input=JSON.parse(raw)}catch{return send(400,{error:'Ongeldige versie.'})}}
-   try{return send(200,await options.updates(request).run(req.method,input))}catch(e){return send(502,{error:e.message||'Updatecontrole mislukt.'})}
-  }
-  if(u.pathname==='/api/update'){
-   const origin=req.headers.origin,site=req.headers['sec-fetch-site'];if((origin&&origin!=='http://'+address)||(site&&site!=='same-origin'))return send(403,{error:'Ongeldige herkomst.'});
-   if(req.method!=='GET'||!options.version)return send(404,{error:'Updatecontrole niet beschikbaar.'});
-   const parse=v=>{const m=String(v).match(/^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$/);return m?[+m[1],+m[2],+m[3],m[4]||'']:null};
-   const compare=(a,b)=>{for(let i=0;i<3;i++){if(a[i]!==b[i])return a[i]-b[i]}if(a[3]===b[3])return 0;if(!a[3])return 1;if(!b[3])return -1;return a[3].localeCompare(b[3],undefined,{numeric:true})};
-   const current=parse(options.version);if(!current)throw Error('De huidige versie is onbekend.');
-   const releases=await request(['repos/'+repo+'/releases?per_page=100']);if(!Array.isArray(releases))throw Error('Updates konden niet worden gecontroleerd.');
-   const candidates=releases.filter(x=>!x.draft&&parse(x.tag_name)).sort((a,b)=>compare(parse(b.tag_name),parse(a.tag_name))),latest=candidates[0];
-   return send(200,{current:options.version,latest:latest?.tag_name||null,available:!!latest&&compare(parse(latest.tag_name),current)>0,url:latest?'https://github.com/'+repo+'/releases/tag/'+encodeURIComponent(latest.tag_name):null});
+   try{return send(200,await options.updates().run(req.method,input))}catch(e){return send(502,{error:e.message||'Updatecontrole mislukt.'})}
   }
   if(u.pathname==='/api/privefeedback/login'){
    const origin=req.headers.origin,site=req.headers['sec-fetch-site'];if((origin&&origin!=='http://'+address)||(site&&site!=='same-origin')||(req.method==='POST'&&origin!=='http://'+address))return send(403,{error:'Ongeldige herkomst.'});

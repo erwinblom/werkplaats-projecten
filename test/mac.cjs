@@ -29,6 +29,12 @@ const { _electron } = require(process.env.PLAYWRIGHT_MODULE);
     await page.locator('.piece').waitFor();
     assert.match(await page.locator('.piece').innerText(),/Bewaard doel/);
     await page.locator('img[slot=icon]').evaluate(el=>el.decode());
+    for (const [button,area] of [['#panel-side','.diary'],['#panel-top','.shelf']]){
+      await click(button);
+      assert.equal(await page.locator(area).isVisible(),false);
+      await page.locator(button).press('Enter');
+      assert.equal(await page.locator(area).isVisible(),true);
+    }
     await click('.add-first');
     await page.locator('[name=next]').fill('Teststap');
     await page.locator('[name=day]').fill('2030-01-03');
@@ -57,6 +63,10 @@ const { _electron } = require(process.env.PLAYWRIGHT_MODULE);
     await page.locator('.planning-toolbar').waitFor();
     await page.getByRole('button',{name:'Instellingen',exact:true}).click();
     for(const name of ['Feedback','Updates'])await page.getByRole('tab',{name,exact:true}).waitFor();
+    await page.getByRole('tab',{name:'Updates',exact:true}).click();
+    assert.equal(await page.locator('.wi-version').innerText(),'Projecten · '+require('../package.json').version);
+    await page.getByRole('button',{name:'Controleer op updates'}).click();
+    await page.getByText('Je gebruikt de nieuwste versie van Projecten.',{exact:true}).waitFor({timeout:30000});
     assert.deepEqual(errors,[]);
   } finally {
     await app?.close();

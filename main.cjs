@@ -17,7 +17,7 @@ async function start(){
  ipcMain.on('projecten-write',(event,state)=>{try{if(!allowed(event))throw Error('Geen toegang.');store.write(state);event.returnValue={ok:true}}catch(e){event.returnValue={ok:false,error:e.message}}});
  ipcMain.on('projecten-restore',(event,state)=>{try{if(!allowed(event))throw Error('Geen toegang.');store.restore(state);event.returnValue={ok:true}}catch(e){event.returnValue={ok:false,error:e.message}}});
  ipcMain.on('projecten-location',event=>{event.returnValue=allowed(event)?store.file:''});
- const content=path.join(__dirname,'content'),binary=path.join(__dirname,'bin','gh');auth=createAuth({binary,dataDir:app.getPath('userData')});server=makeServer(content,undefined,{auth,repo:config.repo,version:config.version,updates:request=>createUpdates({id:config.id,repo:config.repo,version:config.version,downloads:app.getPath('downloads'),auth,request})});
+ const content=path.join(__dirname,'content'),binary=path.join(__dirname,'bin','gh');auth=createAuth({binary,dataDir:app.getPath('userData')});server=makeServer(content,undefined,{auth,repo:config.repo,version:config.version,updates:()=>createUpdates({id:config.id,repo:config.repo,version:config.version,downloads:app.getPath('downloads')})});
  const port=test?0:config.port;await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolve)});const origin='http://127.0.0.1:'+server.address().port;
  window=new BrowserWindow({width:1280,height:850,minWidth:370,minHeight:500,show:false,webPreferences:{preload:path.join(__dirname,'window-preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true}});
  installWindowControls(window,origin);

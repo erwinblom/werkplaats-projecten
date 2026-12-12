@@ -21,6 +21,27 @@ function chooseMark(p) {
 const calendarIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5h18v16H3zM7 2v6m10-6v6M3 11h18M7 15h3m2 0h3"/></svg>';
 const listIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h3m3 0h12M3 12h3m3 0h12M3 19h3m3 0h12"/></svg>';
 let cardMode=false;
+const foldedPanels=new Set();
+function panelControl(id,selector,control,label){
+  const button=document.getElementById(id);
+  const target=document.querySelector(selector);
+  button.hidden=!target;
+  button.onclick=null;
+  if(!target){button.removeAttribute('aria-controls');return;}
+  target.id=control;
+  button.setAttribute('aria-controls',control);
+  function reflect(){
+    target.hidden=foldedPanels.has(selector);
+    button.title=label+(target.hidden?' tonen':' verbergen');
+    button.setAttribute('aria-label',button.title);
+    button.setAttribute('aria-expanded',String(!target.hidden));
+  }
+  button.onclick=()=>{
+    if(target.hidden)foldedPanels.delete(selector);else foldedPanels.add(selector);
+    reflect();
+  };
+  reflect();
+}
 function render(){
   const p=current, landing=!p&&!globalPlanning;
   const jump=p&&projects.length>1?`<select aria-label="Wissel van project" onchange="openProject(this.value)">${projects.map(x=>`<option value="${x.id}" ${p.id===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`:'';
@@ -34,6 +55,9 @@ function render(){
     ${p?projectView(p):globalPlanning?planningView(null):homeView()}
   </main>`;
   if(landing&&projects.length)renderRows();
+  panelControl('panel-top',p?'.projecttools':landing?'.shelf':'.planning-toolbar','project-actions',
+    p?'Projectacties':landing?'Zoeken en filters':'Planningsbalk');
+  panelControl('panel-side',p?'.twocol > aside':'.diary','project-sidebar',p?'Projectinformatie':'Planning');
 }
 function homeView(){
   if(!projects.length)return `<section class="start">

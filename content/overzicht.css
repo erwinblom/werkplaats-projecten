@@ -105,3 +105,11 @@
 .desk .planning-filter{width:min(230px,100%)}
 .desk .projecttools,.desk .month-nav{flex-wrap:wrap}
 @media(max-width:850px){.desk .projectheader{display:flex;flex-direction:column}.desk .taskrow{display:flex;flex-wrap:wrap;align-items:center}.desk .taskrow label{flex:1;min-width:140px}}
+
+.pane-controls{display:flex;align-items:center;gap:4px}
+.pane-controls button{display:grid;place-items:center;padding:0;width:32px;height:32px;min-height:0;border:0;color:#555;background:transparent;cursor:pointer}
+.pane-controls button:hover{color:#111;background:#eee}
+.pane-controls button:focus-visible{outline:2px solid var(--red)}
+.pane-controls button[hidden],#project-actions[hidden],#project-sidebar[hidden]{display:none!important}
+.workspace:has(>.diary[hidden]),.twocol:has(>aside[hidden]){grid-template-columns:minmax(0,1fr)}
+@media(max-width:620px){.pane-controls #persistent-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}

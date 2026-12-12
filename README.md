@@ -10,7 +10,7 @@ Vink in Mijn projecten de volgende stap af. De voortgang wordt direct bijgewerkt
 
 ## Beginnen op de Mac
 
-Download het Mac-pakket van de GitHub Releases-pagina, pak de ZIP uit en sleep Projecten.app naar Programma’s. Open Projecten. Je begint met een leeg overzicht, zonder voorbeeldprojecten. De app is voor Apple Silicon (M1 of nieuwer); Intel en Windows zijn niet getest. Geen abonnement, API-sleutel of account nodig voor je projectwerk.
+Download het [Mac-pakket van de GitHub Releases-pagina](https://github.com/erwinblom/werkplaats-projecten/releases), pak de ZIP uit en sleep Projecten.app naar Programma’s. Open Projecten. Je begint met een leeg overzicht, zonder voorbeeldprojecten. De app is voor Apple Silicon (M1 of nieuwer); Intel en Windows zijn niet getest. Geen abonnement, API-sleutel of account nodig voor je projectwerk.
 
 De eerste uitgave is lokaal ondertekend, niet door Apple genotariseerd. De beveiligingsmelding en echte installatie na een internetdownload zijn afzonderlijke controles; zie de uitgavenotities. De app schakelt geen beveiliging uit.
 
@@ -36,7 +36,7 @@ Geen automatische synchronisatie, gedeelde accounts of koppeling met Schrijven, 
 
 Links in de bovenbalk staan het icoon en Projecten. Rechts staat het tandwiel voor **Instellingen**. Werkwijze kiest je startpagina. Werkplek bevat naam, omschrijving, logo, kleur en reservekopieën. Opslaan bevestigt de wijzigingen; bij sluiten met onbewaarde wijzigingen kun je verder bewerken of ze verwerpen. De eigen stijl is alleen voor de app, niet voor je exports.
 
-Feedback en Updates gebruiken dezelfde bediening als de andere Werkplaats-tools. Ze hebben internet nodig. Voor privéfeedback is toegang tot de privéfeedback-repository en een eigen GitHub-aanmelding nodig. Zonder die toegang blijft projectwerk gewoon werken; een fout blijft in het instellingenvenster zichtbaar. Updates worden pas aangeboden nadat een release met passende installatie en GitHub-controlesom is gepubliceerd. De app controleert de download op SHA-256 en vervangt zichzelf niet automatisch.
+Feedback en Updates gebruiken dezelfde bediening als de andere Werkplaats-tools. Ze hebben internet nodig. Voor het controleren en ophalen van openbare updates heb je geen GitHub-account nodig. Voor privéfeedback is toegang tot de privéfeedback-repository en een eigen GitHub-aanmelding nodig. Zonder die toegang blijft projectwerk gewoon werken; een fout blijft in het instellingenvenster zichtbaar. Updates worden pas aangeboden nadat een release met passende installatie en GitHub-controlesom is gepubliceerd. De app controleert de download op SHA-256 en vervangt zichzelf niet automatisch.
 
 ## Broncode gebruiken
 
