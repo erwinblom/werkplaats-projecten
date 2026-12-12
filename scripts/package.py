@@ -1,7 +1,9 @@
 import json,shutil,hashlib,subprocess,zipfile,os
 from pathlib import Path
 r=Path(__file__).resolve().parents[1];out=Path(os.environ.get('PROJECTEN_RELEASE_DIR',str(r/'releases')));v=json.loads((r/'package.json').read_text())['version']
-folder=out/'Projecten';folder.mkdir(exist_ok=True)
+folder=out/'Projecten';folder.mkdir(parents=True,exist_ok=True)
+link=folder/"Programma’s"
+if not link.is_symlink():link.symlink_to("/Applications",target_is_directory=True)
 if (folder/'Projecten.app').exists():shutil.rmtree(folder/'Projecten.app')
 subprocess.run(['ditto',str(r/'dist/Projecten.app'),str(folder/'Projecten.app')],check=True)
 for name in ['README.md','lees-dit-eerst.txt','LICENSE','MERKEN.md','THIRD-PARTY-NOTICES.md','ELECTRON-LICENSE','CHROMIUM-LICENSES.html','GH-LICENSE']:

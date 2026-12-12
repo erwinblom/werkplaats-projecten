@@ -1,7 +1,10 @@
-PROJECTEN — 0.1.0
+PROJECTEN — 0.2.0
 
 Pak deze map uit. Sleep Projecten.app naar Programma’s en open de app.
-Begin met Nieuw project. Je eigen gegevens blijven lokaal bewaard.
+Kies Nieuw project. Alleen de naam is verplicht.
+Je kunt op het overzicht meteen een stap toevoegen, plannen en afvinken.
+Met het pictogram naast Zoeken wissel je tussen lijst en kaarten.
+ Je eigen gegevens blijven lokaal bewaard.
 
 Instellingen vind je rechtsboven via het tandwiel.
 Maak regelmatig een reservekopie via Instellingen > Werkplek.

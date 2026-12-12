@@ -4,13 +4,17 @@ Je projecten, taken, materiaal, besluiten en planning op één plek. Maak een pr
 
 Ik maakte dit met AI omdat ik het zelf nodig had. Ik ben geen programmeur en geen designer. Door mijn tools te delen wil ik laten zien wat er nu mogelijk is en je inspireren om zelf aan de slag te gaan. Gebruik dit als vertrekpunt: bouw erop voort en maak het naar je eigen maat.
 
+## Nieuw in 0.2.0
+
+Vink in Mijn projecten de volgende stap af. De voortgang wordt direct bijgewerkt. Je kunt ook een stap toevoegen en een datum kiezen. Het pictogram naast het zoekveld wisselt tussen een lijst en kaarten. Kies Planning voor de hele kalender. Je bestaande projecten en reservekopieën blijven bruikbaar.
+
 ## Beginnen op de Mac
 
 Download het Mac-pakket van de GitHub Releases-pagina, pak de ZIP uit en sleep Projecten.app naar Programma’s. Open Projecten. Je begint met een leeg overzicht, zonder voorbeeldprojecten. De app is voor Apple Silicon (M1 of nieuwer); Intel en Windows zijn niet getest. Geen abonnement, API-sleutel of account nodig voor je projectwerk.
 
 De eerste uitgave is lokaal ondertekend, niet door Apple genotariseerd. De beveiligingsmelding en echte installatie na een internetdownload zijn afzonderlijke controles; zie de uitgavenotities. De app schakelt geen beveiliging uit.
 
-1. Kies **Nieuw project**, geef een naam en beschrijf het gewenste resultaat.
+1. Kies **Nieuw project** en geef het een naam. Je kunt meteen een symbool, een doel en een eerste stap kiezen.
 2. Voeg bij **Taken** je eerste handeling toe. Via Details kun je toelichting, planning en bijbehorend materiaal kiezen.
 3. Voeg bij **Materiaal** notities, links of bestanden toe. Bijlagen mogen elk maximaal 20 MB zijn; de totale werkplek maximaal 150 MB.
 4. Bewaar belangrijke keuzes bij **Besluiten**. Werk op Overzicht je actuele stand bij.
@@ -38,7 +42,7 @@ Feedback en Updates gebruiken dezelfde bediening als de andere Werkplaats-tools.
 
 De map `content` bevat HTML, CSS en JavaScript zonder externe browserbibliotheken. Je kunt `content/index.html` rechtstreeks in een recente Chrome openen. Gegevens blijven dan in die browser en bij dat pad. Maak reservekopieën; bij het wissen van browsergegevens verdwijnen ze. Gebruik de Mac-app voor een vaste bestandsopslag.
 
-Bouwen op macOS: installeer Node.js en npm, Python 3 en de officiële GitHub CLI. Voer `npm install` uit (Electron is vastgezet op 45.2.3). Zet de officiële Apple Silicon `gh`-binary in `bin/gh` of gebruik `GH_BINARY=/volledig/pad/naar/gh npm run build:mac`. `npm test` controleert opslag en import. `npm run build:mac` maakt `dist/Projecten.app` met eigen icoon en lokale handtekening. De bouw gebruikt alleen de opgesomde distributiebestanden; je eigen profiel gaat niet mee. De meegeleverde PNG is de icoonbron voor alle maten; SVG en de Swift-renderer zijn bewaard voor aanpassingen.
+Bouwen op macOS: installeer Node.js en npm, Python 3 en de officiële GitHub CLI. Voer `npm install` uit (Electron is vastgezet op 45.2.3). Zet de officiële Apple Silicon `gh`-binary in `bin/gh` of gebruik `GH_BINARY=/volledig/pad/naar/gh npm run build:mac`. `npm test` controleert opslag en import. `npm run build:mac` maakt `dist/Projecten.app` met eigen icoon en lokale handtekening. De bouw gebruikt alleen de opgesomde distributiebestanden; je eigen profiel gaat niet mee. Het Dock en Finder gebruiken `assets/projecten.icns`. Het standaardlogo in de bovenbalk staat in `content/icon.svg`.
 
 ## Aanpassen met ChatGPT of Claude
 
