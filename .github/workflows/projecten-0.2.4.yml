@@ -8,8 +8,31 @@ permissions:
   contents: write
 concurrency: projecten-0-2-4
 jobs:
+  uitgave:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      nieuw: ${{ steps.tag.outputs.nieuw }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node <<'JS'
+          const tag = 'v0.2.4-proef';
+          const url = process.env.GITHUB_API_URL + '/repos/' + process.env.GITHUB_REPOSITORY + '/releases/tags/' + encodeURIComponent(tag);
+          fetch(url, {headers:{Authorization:'Bearer ' + process.env.GH_TOKEN}}).then(response => {
+            if (![200,404].includes(response.status)) throw Error('GitHub gaf HTTP ' + response.status);
+            require('node:fs').appendFileSync(process.env.GITHUB_OUTPUT, 'nieuw=' + (response.status === 404) + '\n');
+          }).catch(error => {console.error(error.message);process.exitCode=1;});
+          JS
   mac:
-    if: github.ref == 'refs/heads/main'
+    needs: uitgave
+    if: needs.uitgave.outputs.nieuw == 'true' && github.ref == 'refs/heads/main'
     runs-on: macos-15
     timeout-minutes: 18
     steps:
