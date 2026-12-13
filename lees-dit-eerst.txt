@@ -1,4 +1,4 @@
-PROJECTEN — 0.2.3
+PROJECTEN — 0.2.4
 
 Pak deze map uit. Sleep Projecten.app naar Programma’s en open de app.
 Kies Nieuw project. Alleen de naam is verplicht.
@@ -8,7 +8,7 @@ Met het pictogram naast Zoeken wissel je tussen lijst en kaarten.
 
 Instellingen vind je rechtsboven via het tandwiel.
 Maak regelmatig een reservekopie via Instellingen > Werkplek.
-Lees README.md voor gebruik, opslag, herstellen en aanpassen met AI.
+Kies via Instellingen → Werkplek je werkmap. Een bestaande projecten.json wordt geopend. Bij de eerste keuze voor een lege map worden je lokale projecten meegenomen.
 
 Voor Apple Silicon. Lokaal ondertekend; nog niet door Apple genotariseerd.
 Geen account nodig voor je projecten. Geen automatische synchronisatie.

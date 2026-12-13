@@ -9,6 +9,6 @@ contextBridge.exposeInMainWorld('ProjectenDisk',{
  read:()=>ipcRenderer.sendSync('projecten-read'),
  restore:state=>ipcRenderer.sendSync('projecten-restore',state),
  write:state=>ipcRenderer.sendSync('projecten-write',state),
- reveal:()=>ipcRenderer.invoke('projecten-reveal'),
+ choose:()=>ipcRenderer.invoke('projecten-choose'),
  location:()=>ipcRenderer.sendSync('projecten-location')
 });

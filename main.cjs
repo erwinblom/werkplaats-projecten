@@ -11,16 +11,19 @@ if(test){const target=path.resolve(test.slice('--test-profile='.length)),relativ
 let window,server,auth;
 const safeExternal=value=>{try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password}catch{return false}};
 async function start(){
- const store=require('./store.cjs').createStore(app.getPath('userData'));
+ const workspace=require('./store.cjs').openWorkspace(app.getPath('userData'));
  const allowed=event=>event.sender===window?.webContents&&event.senderFrame?.url.startsWith('http://127.0.0.1:'+server?.address()?.port+'/');
- ipcMain.on('projecten-read',event=>{try{if(!allowed(event))throw Error('Geen toegang.');event.returnValue={ok:true,state:store.read()}}catch(e){event.returnValue={ok:false,error:e.message}}});
- ipcMain.on('projecten-write',(event,state)=>{try{if(!allowed(event))throw Error('Geen toegang.');store.write(state);event.returnValue={ok:true}}catch(e){event.returnValue={ok:false,error:e.message}}});
- ipcMain.on('projecten-restore',(event,state)=>{try{if(!allowed(event))throw Error('Geen toegang.');store.restore(state);event.returnValue={ok:true}}catch(e){event.returnValue={ok:false,error:e.message}}});
- ipcMain.handle('projecten-reveal',async event=>{
-  if(!allowed(event)||event.senderFrame!==window.webContents.mainFrame)return false;
-  return (await shell.openPath(path.dirname(store.file)))==='';
+ ipcMain.on('projecten-read',event=>{try{if(!allowed(event))throw Error('Geen toegang.');event.returnValue={ok:true,state:workspace.current().read()}}catch(e){event.returnValue={ok:false,error:e.message}}});
+ ipcMain.on('projecten-write',(event,state)=>{try{if(!allowed(event))throw Error('Geen toegang.');workspace.current().write(state);event.returnValue={ok:true}}catch(e){event.returnValue={ok:false,error:e.message}}});
+ ipcMain.on('projecten-restore',(event,state)=>{try{if(!allowed(event))throw Error('Geen toegang.');workspace.current().restore(state);event.returnValue={ok:true}}catch(e){event.returnValue={ok:false,error:e.message}}});
+ ipcMain.handle('projecten-choose',async event=>{
+  if(!allowed(event)||event.senderFrame!==window.webContents.mainFrame)throw Error('Geen toegang.');
+  const result=await dialog.showOpenDialog(window,{title:'Kies werkmap',properties:['openDirectory','createDirectory']});
+  if(result.canceled||!result.filePaths.length)return false;
+  workspace.select(result.filePaths[0]);
+  return true;
  });
- ipcMain.on('projecten-location',event=>{event.returnValue=allowed(event)?store.file:''});
+ ipcMain.on('projecten-location',event=>{event.returnValue=allowed(event)?workspace.selected():''});
  const content=path.join(__dirname,'content'),binary=path.join(__dirname,'bin','gh');auth=createAuth({binary,dataDir:app.getPath('userData')});server=makeServer(content,undefined,{auth,repo:config.repo,version:config.version,updates:()=>createUpdates({id:config.id,repo:config.repo,version:config.version,downloads:app.getPath('downloads')})});
  const port=test?0:config.port;await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolve)});const origin='http://127.0.0.1:'+server.address().port;
  window=new BrowserWindow({width:1280,height:850,minWidth:370,minHeight:500,show:false,webPreferences:{preload:path.join(__dirname,'window-preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true}});

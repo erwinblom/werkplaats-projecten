@@ -1,15 +1,20 @@
-import json,shutil,hashlib,subprocess,zipfile,os
+import json,shutil,hashlib,subprocess,zipfile,os,tempfile
 from pathlib import Path
 r=Path(__file__).resolve().parents[1];out=Path(os.environ.get('PROJECTEN_RELEASE_DIR',str(r/'releases')));v=json.loads((r/'package.json').read_text())['version']
-folder=out/'Projecten';folder.mkdir(parents=True,exist_ok=True)
-link=folder/"Programma’s"
-if not link.is_symlink():link.symlink_to("/Applications",target_is_directory=True)
-if (folder/'Projecten.app').exists():shutil.rmtree(folder/'Projecten.app')
-subprocess.run(['ditto',str(r/'dist/Projecten.app'),str(folder/'Projecten.app')],check=True)
-for name in ['README.md','lees-dit-eerst.txt','LICENSE','MERKEN.md','THIRD-PARTY-NOTICES.md','ELECTRON-LICENSE','CHROMIUM-LICENSES.html','GH-LICENSE']:
- shutil.copy2(r/name,folder/name)
-zipname=out/f'projecten-{v}-mac-arm64-proef.zip';zipname.unlink(missing_ok=True)
-subprocess.run(['ditto','-c','-k','--sequesterRsrc','--keepParent',str(folder),str(zipname)],check=True)
+out.mkdir(parents=True,exist_ok=True)
+zipname=out/f'projecten-{v}-mac-arm64-proef.zip'
+with tempfile.TemporaryDirectory(dir=out) as stage:
+ folder=Path(stage)/'Projecten'
+ folder.mkdir()
+ (folder/"Programma's").symlink_to('/Applications',target_is_directory=True)
+ subprocess.run(['/bin/cp','-cR',str(r/'dist/Projecten.app'),str(folder/'Projecten.app')],check=True)
+ shutil.copy2(r/'lees-dit-eerst.txt',folder/'lees-dit-eerst.txt')
+ candidate=Path(stage)/zipname.name
+ subprocess.run(['ditto','-c','-k','--sequesterRsrc','--keepParent',str(folder),str(candidate)],check=True)
+ with zipfile.ZipFile(candidate) as z:
+  assert {n.split('/')[1] for n in z.namelist() if n.startswith('Projecten/') and n!='Projecten/'}=={'Projecten.app',"Programma's",'lees-dit-eerst.txt'}
+  assert z.read("Projecten/Programma's")==b'/Applications'
+ candidate.replace(zipname)
 source=out/'werkplaats-projecten';source.mkdir(exist_ok=True)
 allowed=['content','assets','scripts','test','main.cjs','store.cjs','window-preload.cjs','window-controls.cjs','permission.cjs','gh-auth.cjs','privefeedback-server.cjs','tool-updates.cjs','tool-config.json','package.json','README.md','lees-dit-eerst.txt','LICENSE','MERKEN.md','THIRD-PARTY-NOTICES.md','ELECTRON-LICENSE','CHROMIUM-LICENSES.html','GH-LICENSE']
 for name in allowed:
