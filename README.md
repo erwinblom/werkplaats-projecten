@@ -24,7 +24,7 @@ Alles wordt direct lokaal bewaard. **Bewaard** verschijnt pas na bevestiging van
 
 ## Bewaren, meenemen en herstellen
 
-De Mac-app schrijft in `~/Library/Application Support/FMT Projecten/projecten.json`. De vorige geslaagde versie staat naast dit bestand als `projecten.vorige.json`. Dit is een lokale herstelkopie; geen onafhankelijke back-up.
+Kies via **Instellingen → Werkplek → Kies werkmap** waar je projecten staan. Projecten opent het bestand `projecten.json` in die map. Bij de eerste keuze voor een lege map kopieert de app je bestaande lokale projecten. Via **Wissel werkmap** open je een andere werkmap. Tot je een map kiest, gebruikt de app `~/Library/Application Support/FMT Projecten/projecten.json`. De vorige geslaagde versie staat naast dit bestand als `projecten.vorige.json`. Dit is een lokale herstelkopie; geen onafhankelijke back-up.
 
 Kies **Instellingen → Werkplek → Maak reservekopie**. Het JSON-bestand bevat alle projecten, bijlagen, instellingen en de prullenbak. Bewaar dit op een andere veilige plek. Via **Zet reservekopie terug** kun je zo’n bestand openen. De app controleert het formaat en vraagt vóór vervanging om bevestiging. Maak eerst een reservekopie van je huidige gegevens. Een ongeldige import wijzigt je werkplek niet.
 
