@@ -1,0 +1,2 @@
+mac-release/native-werkmap.cjs
+EXE

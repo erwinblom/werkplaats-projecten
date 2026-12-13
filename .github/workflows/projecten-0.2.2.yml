@@ -56,7 +56,7 @@ jobs:
           set -euo pipefail
           cd releases
           tag=v0.2.2-proef
-          gh release create "$tag" *.zip *.sha256.txt --target "$GITHUB_SHA" --prerelease --title "Projecten 0.2.2 · Mac met Apple Silicon" --notes "[Download Projecten voor Mac met Apple Silicon](https://github.com/erwinblom/werkplaats-projecten/releases/download/v0.2.2-proef/projecten-0.2.2-mac-arm64-proef.zip). Pak de zip uit en sleep Projecten naar Programma’s. Instellingen → Updates toont de juiste versie en controleert zonder GitHub-account. De bovenbalk laat je de werkbalk en zijpanelen inklappen. Bestaande projecten blijven lokaal. Maak voor een update een reservekopie via Instellingen → Werkplek. Lokaal ondertekend, zonder Apple-notarisatie."
+          python3 "$GITHUB_WORKSPACE/mac-release/controle.py" publiceer "$tag" *.zip *.sha256.txt --target "$GITHUB_SHA" --prerelease --title "Projecten 0.2.2 · Mac met Apple Silicon" --notes "[Download Projecten voor Mac met Apple Silicon](https://github.com/erwinblom/werkplaats-projecten/releases/download/v0.2.2-proef/projecten-0.2.2-mac-arm64-proef.zip). Pak de zip uit en sleep Projecten naar Programma’s. Instellingen → Updates toont de juiste versie en controleert zonder GitHub-account. De bovenbalk laat je de werkbalk en zijpanelen inklappen. Bestaande projecten blijven lokaal. Maak voor een update een reservekopie via Instellingen → Werkplek. Lokaal ondertekend, zonder Apple-notarisatie."
           gh release download "$tag" -D controle
           cd controle
           for file in *.sha256.txt; do shasum -a 256 -c "$file"; done

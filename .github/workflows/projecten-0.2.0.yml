@@ -55,7 +55,7 @@ jobs:
           set -euo pipefail
           cd releases
           tag=v0.2.0-proef
-          gh release create "$tag" *.zip *.sha256.txt --target "$GITHUB_SHA" --prerelease --title "Projecten 0.2.0 · Mac met Apple Silicon" --notes "Kies de Mac-zip, pak hem uit en sleep Projecten naar Programma’s. Nieuw overzicht met de volgende stap, voortgang en planning. Kies per project een symbool en wissel tussen lijst en kaarten. Alleen de naam is verplicht. Bestaande projecten blijven lokaal. Maak voor een update een reservekopie via Instellingen → Werkplek. Lokaal ondertekend, zonder Apple-notarisatie."
+          python3 "$GITHUB_WORKSPACE/mac-release/controle.py" publiceer "$tag" *.zip *.sha256.txt --target "$GITHUB_SHA" --prerelease --title "Projecten 0.2.0 · Mac met Apple Silicon" --notes "Kies de Mac-zip, pak hem uit en sleep Projecten naar Programma’s. Nieuw overzicht met de volgende stap, voortgang en planning. Kies per project een symbool en wissel tussen lijst en kaarten. Alleen de naam is verplicht. Bestaande projecten blijven lokaal. Maak voor een update een reservekopie via Instellingen → Werkplek. Lokaal ondertekend, zonder Apple-notarisatie."
           gh release download "$tag" -D controle
           cd controle
           for file in *.sha256.txt; do shasum -a 256 -c "$file"; done

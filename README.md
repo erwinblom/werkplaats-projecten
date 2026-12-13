@@ -55,3 +55,7 @@ Als het vastloopt: geef de volledige foutmelding en de naam van de stap aan je A
 ## Vrijheid en grenzen
 
 Code en documentatie: MIT, zie LICENSE. Het FMT-merk heeft aparte voorwaarden in MERKEN.md. Electron-, Chromium- en GitHub CLI-notices zijn meegeleverd. Je mag verder bouwen en hoeft je wijzigingen niet terug te sturen. Gegevens blijven op jouw computer; feedback verstuurt alleen wat je zelf invult en bevestigt. De eerste versie is een zelfstandige lokale app. Geteste routes en resterende controles staan in de uitgavenotities.
+
+## Mac-download publiceren
+
+Gebruik bij elke uitgave de [controle van het Mac-installatiepakket](mac-release/README.md). De handmatige uitgave en GitHub Actions doorlopen dezelfde proef op de ingepakte app.
