@@ -14,12 +14,5 @@
       return result;
     }
   });
-  const link=document.createElement('a');
-  link.href='https://github.com/erwinblom/werkplaats-projecten/releases';
-  link.target='_blank';
-  link.rel='noopener noreferrer';
-  link.textContent='Bekijk alle versies op GitHub';
-  link.style.color='inherit';
-  panel.append(link);
   shell.addPanel('updates',panel);
 })();

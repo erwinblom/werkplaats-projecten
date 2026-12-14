@@ -1,3 +1,7 @@
+## 0.2.6
+
+Updates tonen de directe download in het gedeelde instellingenpaneel; de extra GitHub-versielink is verwijderd.
+
 # Wijzigingen
 
 ## 0.2.5 · 14 december 2026
