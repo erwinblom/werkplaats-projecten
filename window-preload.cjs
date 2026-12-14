@@ -12,3 +12,6 @@ contextBridge.exposeInMainWorld('ProjectenDisk',{
  choose:()=>ipcRenderer.invoke('projecten-choose'),
  location:()=>ipcRenderer.sendSync('projecten-location')
 });
+
+const versionArg=process.argv.find(arg=>/^--projecten-version=\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(arg));
+contextBridge.exposeInMainWorld('ProjectenVersie',versionArg ? versionArg.slice('--projecten-version='.length) : 'onbekend');

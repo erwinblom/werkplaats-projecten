@@ -26,7 +26,7 @@ async function start(){
  ipcMain.on('projecten-location',event=>{event.returnValue=allowed(event)?workspace.selected():''});
  const content=path.join(__dirname,'content'),binary=path.join(__dirname,'bin','gh');auth=createAuth({binary,dataDir:app.getPath('userData')});server=makeServer(content,undefined,{auth,repo:config.repo,version:config.version,updates:()=>createUpdates({id:config.id,repo:config.repo,version:config.version,downloads:app.getPath('downloads')})});
  const port=test?0:config.port;await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolve)});const origin='http://127.0.0.1:'+server.address().port;
- window=new BrowserWindow({width:1280,height:850,minWidth:370,minHeight:500,show:false,webPreferences:{preload:path.join(__dirname,'window-preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true}});
+ window=new BrowserWindow({width:1280,height:850,minWidth:370,minHeight:500,show:false,webPreferences:{preload:path.join(__dirname,'window-preload.cjs'),additionalArguments:['--projecten-version='+app.getVersion()],nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true}});
  installWindowControls(window,origin);
  const ownOrigin=value=>permissions.sameOrigin(value,origin);
  session.defaultSession.setPermissionRequestHandler((webContents,permission,callback,details)=>callback(permissions.request({webContents,windowContents:window.webContents,permission,requestingUrl:details.requestingUrl,origin})));

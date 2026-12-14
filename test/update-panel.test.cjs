@@ -12,3 +12,8 @@ test('gedeeld paneel toont nieuwe versie en laat directe download volgen',async(
  let calls=[];window.WerkplaatsPanels.updates(root,{name:'Projecten',downloaded:'Klaar',request:async v=>{calls.push(v);return v?{state:'downloaded',name:'test.zip'}:{state:'available',version:'v0.2.6-proef'}}});
  const [check,status,download]=root.children;assert.equal(download.hidden,true);await check.click();await new Promise(setImmediate);assert.equal(status.textContent,'Projecten v0.2.6-proef is beschikbaar.');assert.equal(download.hidden,false);await download.click();await new Promise(setImmediate);assert.match(status.textContent,/test.zip staat in Downloads/);assert.deepEqual(calls,[undefined,'v0.2.6-proef']);
 });
+test('runtimeversie bereikt instellingen en feedback via preload',()=>{
+ const s=fs.readFileSync('window-preload.cjs','utf8');function read(argv){let out={};vm.runInNewContext(s,{process:{argv},require:()=>({contextBridge:{exposeInMainWorld:(k,v)=>out[k]=v},ipcRenderer:{}})});return out.ProjectenVersie;}
+ assert.equal(read(['--projecten-version=0.2.6']),'0.2.6');assert.equal(read(['--projecten-version=0.2.6<script>']),'onbekend');assert.equal(read([]),'onbekend');
+ assert.match(fs.readFileSync('main.cjs','utf8'),/additionalArguments:\['--projecten-version='\+app\.getVersion\(\)\]/);assert.match(fs.readFileSync('content/index.html','utf8'),/dataset\.feedbackVersion=window\.ProjectenVersie/);
+});
