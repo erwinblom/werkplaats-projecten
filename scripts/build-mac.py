@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-import os,subprocess,shutil,plistlib,json,hashlib,struct
+import os,subprocess,shutil,plistlib,json,hashlib,struct,sys,socket
 from pathlib import Path
-root=Path(__file__).resolve().parents[1];version=json.loads((root/'package.json').read_text())['version'];dist=root/'dist';dist.mkdir(exist_ok=True)
+root=Path(__file__).resolve().parents[1];version=json.loads((root/'package.json').read_text())['version'];dist=Path(os.environ.get('PROJECTEN_DIST_DIR',str(root/'dist')))
+if sys.platform=='darwin' and socket.gethostname().lower()=='erwins-mac-mini.home':
+ sys.path.insert(0,str(Path.home()/'Documents/Codex/2026-07-24/dit-is-de-vaste-chief-taak/scripts/opslagwerkruimte'))
+ from build_guard import protect_build
+ dist=protect_build(dist,task='projecten-mac',estimated_bytes=2_000_000_000)
+dist.mkdir(parents=True,exist_ok=True)
 runtime=Path(os.environ.get('ELECTRON_APP',str(root/'node_modules/electron/dist/Electron.app')))
 if not runtime.is_dir():raise SystemExit('Electron ontbreekt. Voer eerst npm install uit. Zie README.md.')
 app=dist/'Projecten.app'
-if app.exists():shutil.rmtree(app)
+if app.exists():raise SystemExit('Uitvoer bestaat al: '+str(app))
 subprocess.run(['ditto',str(runtime),str(app)],check=True)
 resources=app/'Contents/Resources';shutil.rmtree(resources/'app',ignore_errors=True)
 (resources/'default_app.asar').unlink(missing_ok=True)

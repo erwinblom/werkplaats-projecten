@@ -1,6 +1,6 @@
 {
   "name": "werkplaats-projecten",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Je projecten, taken, materiaal en planning op \u00e9\u00e9n plek.",
   "main": "main.cjs",
   "license": "MIT",

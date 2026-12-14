@@ -12,3 +12,6 @@ Kies via Instellingen → Werkplek je werkmap. Een bestaande projecten.json word
 
 Voor Apple Silicon. Lokaal ondertekend; nog niet door Apple genotariseerd.
 Geen account nodig voor je projecten. Geen automatische synchronisatie.
+
+Startscherm, Hints en Hulp
+Begin met een leeg project of kies een sjabloon. Fictieve voorbeelden worden pas bij Project maken toegevoegd. Via Instellingen > Hulp zet je Hints, Hulp en het startscherm afzonderlijk of samen uit. Je bestaande projecten blijven staan.

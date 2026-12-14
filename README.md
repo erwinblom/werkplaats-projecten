@@ -10,7 +10,7 @@ Vink in Mijn projecten de volgende stap af. De voortgang wordt direct bijgewerkt
 
 ## Beginnen op de Mac
 
-Download het [Mac-pakket van de GitHub Releases-pagina](https://github.com/erwinblom/werkplaats-projecten/releases), pak de ZIP uit en sleep Projecten.app naar Programma’s. Open Projecten. Je begint met een leeg overzicht, zonder voorbeeldprojecten. De app is voor Apple Silicon (M1 of nieuwer); Intel en Windows zijn niet getest. Geen abonnement, API-sleutel of account nodig voor je projectwerk.
+Download het [Mac-pakket van de GitHub Releases-pagina](https://github.com/erwinblom/werkplaats-projecten/releases), pak de ZIP uit en sleep Projecten.app naar Programma’s. Open Projecten. Je begint zonder projecten. Kies een leeg project, een sjabloon met starttaken of een duidelijk gemarkeerd fictief voorbeeld. De app is voor Apple Silicon (M1 of nieuwer); Intel en Windows zijn niet getest. Geen abonnement, API-sleutel of account nodig voor je projectwerk.
 
 De eerste uitgave is lokaal ondertekend, niet door Apple genotariseerd. De beveiligingsmelding en echte installatie na een internetdownload zijn afzonderlijke controles; zie de uitgavenotities. De app schakelt geen beveiliging uit.
 
@@ -55,3 +55,7 @@ Als het vastloopt: geef de volledige foutmelding en de naam van de stap aan je A
 ## Vrijheid en grenzen
 
 Code en documentatie: MIT, zie LICENSE. Het FMT-merk heeft aparte voorwaarden in MERKEN.md. Electron-, Chromium- en GitHub CLI-notices zijn meegeleverd. Je mag verder bouwen en hoeft je wijzigingen niet terug te sturen. Gegevens blijven op jouw computer; feedback verstuurt alleen wat je zelf invult en bevestigt. De eerste versie is een zelfstandige lokale app. Geteste routes en resterende controles staan in de uitgavenotities.
+
+## Nieuw in 0.2.5 · Start, Hints en Hulp
+
+Het startscherm biedt je laatst geopende project, planning en sjablonen. Kies Leeg project of een sjabloon voor een artikel, evenement, website, klantopdracht of boek. Een sjabloon biedt bewerkbare starttaken; een fictief voorbeeld wordt pas na Project maken opgeslagen. Via Instellingen → Hulp zet je Hints, wegklikbare Hulp en het startscherm afzonderlijk of tegelijk uit. Het startscherm uitgeschakeld? Dan geldt de bestaande keuze bij Werkwijze.

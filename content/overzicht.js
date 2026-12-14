@@ -58,6 +58,7 @@ function render(){
   panelControl('panel-top',p?'.projecttools':landing?'.shelf':'.planning-toolbar','project-actions',
     p?'Projectacties':landing?'Zoeken en filters':'Planningsbalk');
   panelControl('panel-side',p?'.twocol > aside':'.diary','project-sidebar',p?'Projectinformatie':'Planning');
+  if(!loadBlocked){const desk=$('#app .desk');ProjectenHelp.note(globalPlanning?'Planning':p?(tabName==='Overzicht'?'overview':tabName):'home',desk,desk.querySelector('.route'));}
 }
 function homeView(){
   if(!projects.length)return `<section class="start">
