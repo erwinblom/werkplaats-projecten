@@ -68,6 +68,14 @@ def check_contents(volume, package):
     icon = contents / "Resources" / icon_name.with_suffix(".icns")
     require(icon.is_file() and not icon.is_symlink() and icon.read_bytes()[:4] == b"icns", "Het Mac-appicoon ontbreekt.")
     subprocess.run(["codesign", "--verify", "--deep", "--strict", app], check=True)
+    signature = subprocess.run(["codesign", "-dv", "--verbose=2", app],
+                               check=True, text=True, capture_output=True).stderr
+    require("Authority=Developer ID Application:" in signature and
+            "TeamIdentifier=62RVUU42HD" in signature.splitlines(),
+            "De app mist de Developer ID-handtekening van het juiste team.")
+    # A valid ad-hoc signature alone is not sufficient for an Apple release.
+    subprocess.run(["xcrun", "stapler", "validate", app], check=True)
+    subprocess.run(["spctl", "--assess", "--type", "execute", app], check=True)
     return app, contents / "MacOS" / info["CFBundleExecutable"], version
 
 

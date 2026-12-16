@@ -16,7 +16,7 @@ Vink in Mijn projecten de volgende stap af. De voortgang wordt direct bijgewerkt
 
 Download het [Mac-pakket van de GitHub Releases-pagina](https://github.com/erwinblom/werkplaats-projecten/releases), pak de ZIP uit en sleep Projecten.app naar Programma’s. Open Projecten. Je begint zonder projecten. Kies een leeg project, een sjabloon met starttaken of een duidelijk gemarkeerd fictief voorbeeld. De app is voor Apple Silicon (M1 of nieuwer); Intel en Windows zijn niet getest. Geen abonnement, API-sleutel of account nodig voor je projectwerk.
 
-De eerste uitgave is lokaal ondertekend, niet door Apple genotariseerd. De beveiligingsmelding en echte installatie na een internetdownload zijn afzonderlijke controles; zie de uitgavenotities. De app schakelt geen beveiliging uit.
+Deze Mac-uitgave is ondertekend met Developer ID en genotariseerd door Apple. Zie de uitgavenotities voor de installatie.
 
 1. Kies **Nieuw project** en geef het een naam. Je kunt meteen een symbool, een doel en een eerste stap kiezen.
 2. Voeg bij **Taken** je eerste handeling toe. Via Details kun je toelichting, planning en bijbehorend materiaal kiezen.

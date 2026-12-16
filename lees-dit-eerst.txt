@@ -10,7 +10,7 @@ Instellingen vind je rechtsboven via het tandwiel.
 Maak regelmatig een reservekopie via Instellingen > Werkplek.
 Kies via Instellingen → Werkplek je werkmap. Een bestaande projecten.json wordt geopend. Bij de eerste keuze voor een lege map worden je lokale projecten meegenomen.
 
-Voor Apple Silicon. Lokaal ondertekend; nog niet door Apple genotariseerd.
+Voor Apple Silicon. Ondertekend met Developer ID en genotariseerd door Apple.
 Geen account nodig voor je projecten. Geen automatische synchronisatie.
 
 Startscherm, Hints en Hulp
