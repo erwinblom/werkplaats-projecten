@@ -4,6 +4,10 @@ Je projecten, taken, materiaal, besluiten en planning op één plek. Maak een pr
 
 Ik maakte dit met AI omdat ik het zelf nodig had. Ik ben geen programmeur en geen designer. Door mijn tools te delen wil ik laten zien wat er nu mogelijk is en je inspireren om zelf aan de slag te gaan. Gebruik dit als vertrekpunt: bouw erop voort en maak het naar je eigen maat.
 
+## Projecten 0.2.9 · Updatemelding
+
+Projecten meldt tijdens gebruik een beschikbare update en opent met één klik Instellingen → Updates. Zonder verbinding blijft de controle stil; downloaden blijft je eigen keuze.
+
 ## Projecten 0.2.7 · Normaal afsluiten
 
 Bij een gewijzigd formulier kun je bij afsluiten teruggaan of bewust sluiten zonder bewaren.

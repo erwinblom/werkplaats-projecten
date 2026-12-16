@@ -1,8 +1,8 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 test('Projecten gebruikt gedeeld paneel zonder extra GitHub-link',()=>{
- let pane,opts;const doc={body:{dataset:{feedbackTool:'Projecten'}},querySelector:()=>({}),createElement:tag=>({tag,children:[],append(x){this.children.push(x)}})};
- const context={document:doc,window:{WerkplaatsSettings:{forDialog:()=>({addPanel:(key,el)=>{assert.equal(key,'updates');pane=el}})}},WerkplaatsPanels:{updates:(_,o)=>{opts=o}},AbortSignal,fetch(){}};
+ let pane,opts;const doc={body:{dataset:{feedbackTool:'Projecten'},append(){}},querySelector:()=>({}),createElement:tag=>({tag,children:[],append(...x){this.children.push(...x)},setAttribute(){},addEventListener(){}})};
+ const context={document:doc,window:{setTimeout(){},addEventListener(){},WerkplaatsSettings:{forDialog:()=>({addPanel:(key,el)=>{assert.equal(key,'updates');pane=el}})}},WerkplaatsPanels:{updates:(_,o)=>{opts=o}},AbortSignal,fetch(){}};
  vm.runInNewContext(fs.readFileSync('content/update-ui.js','utf8'),context);
  assert.equal(opts.name,'Projecten');assert.equal(pane.children.length,0);
 });
