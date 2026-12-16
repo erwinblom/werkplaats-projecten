@@ -4,13 +4,17 @@ Je projecten, taken, materiaal, besluiten en planning op één plek. Maak een pr
 
 Ik maakte dit met AI omdat ik het zelf nodig had. Ik ben geen programmeur en geen designer. Door mijn tools te delen wil ik laten zien wat er nu mogelijk is en je inspireren om zelf aan de slag te gaan. Gebruik dit als vertrekpunt: bouw erop voort en maak het naar je eigen maat.
 
+## Projecten 0.2.7 · Normaal afsluiten
+
+Bij een gewijzigd formulier kun je bij afsluiten teruggaan of bewust sluiten zonder bewaren.
+
 ## Nieuw in 0.2.0
 
 Vink in Mijn projecten de volgende stap af. De voortgang wordt direct bijgewerkt. Je kunt ook een stap toevoegen en een datum kiezen. Het pictogram naast het zoekveld wisselt tussen een lijst en kaarten. Kies Planning voor de hele kalender. Je bestaande projecten en reservekopieën blijven bruikbaar.
 
 ## Beginnen op de Mac
 
-Download het [Mac-pakket van de GitHub Releases-pagina](https://github.com/erwinblom/werkplaats-projecten/releases), pak de ZIP uit en sleep Projecten.app naar Programma’s. Open Projecten. Je begint met een leeg overzicht, zonder voorbeeldprojecten. De app is voor Apple Silicon (M1 of nieuwer); Intel en Windows zijn niet getest. Geen abonnement, API-sleutel of account nodig voor je projectwerk.
+Download het [Mac-pakket van de GitHub Releases-pagina](https://github.com/erwinblom/werkplaats-projecten/releases), pak de ZIP uit en sleep Projecten.app naar Programma’s. Open Projecten. Je begint zonder projecten. Kies een leeg project, een sjabloon met starttaken of een duidelijk gemarkeerd fictief voorbeeld. De app is voor Apple Silicon (M1 of nieuwer); Intel en Windows zijn niet getest. Geen abonnement, API-sleutel of account nodig voor je projectwerk.
 
 De eerste uitgave is lokaal ondertekend, niet door Apple genotariseerd. De beveiligingsmelding en echte installatie na een internetdownload zijn afzonderlijke controles; zie de uitgavenotities. De app schakelt geen beveiliging uit.
 
@@ -59,3 +63,6 @@ Code en documentatie: MIT, zie LICENSE. Het FMT-merk heeft aparte voorwaarden in
 ## Mac-download publiceren
 
 Gebruik bij elke uitgave de [controle van het Mac-installatiepakket](mac-release/README.md). De handmatige uitgave en GitHub Actions doorlopen dezelfde proef op de ingepakte app.
+## Nieuw in 0.2.5 · Start, Hints en Hulp
+
+Het startscherm biedt je laatst geopende project, planning en sjablonen. Kies Leeg project of een sjabloon voor een artikel, evenement, website, klantopdracht of boek. Een sjabloon biedt bewerkbare starttaken; een fictief voorbeeld wordt pas na Project maken opgeslagen. Via Instellingen → Hulp zet je Hints, wegklikbare Hulp en het startscherm afzonderlijk of tegelijk uit. Het startscherm uitgeschakeld? Dan geldt de bestaande keuze bij Werkwijze.

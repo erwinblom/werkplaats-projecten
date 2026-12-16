@@ -1,1 +1,8 @@
-{"id": "projecten", "name": "Projecten", "repo": "erwinblom/werkplaats-projecten", "port": 49706, "page": "index.html", "version": "0.2.4"}
+{
+  "id": "projecten",
+  "name": "Projecten",
+  "repo": "erwinblom/werkplaats-projecten",
+  "port": 49706,
+  "page": "index.html",
+  "version": "0.2.7"
+}
