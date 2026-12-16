@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),{randomUUID}=require('node:crypto');
 const {_electron}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
 (async()=>{
- const home='/private/tmp/projecten-updateproef-'+randomUUID();await fs.mkdir(home,{mode:0o700});let app;
+ const home='/private/tmp/fmt-tool-test-update-'+randomUUID();await fs.mkdir(home,{mode:0o700});let app;
  try {
   app=await _electron.launch({executablePath:path.resolve(process.argv[2]),args:['--test-profile='+home,'--use-mock-keychain'],env:{HOME:home,CFFIXED_USER_HOME:home,PATH:'/usr/bin:/bin'}});
   await app.context().route('**/api/tool-update',route=>route.fulfill({json:{state:'available',version:'v9.9.9-proef'}}));
