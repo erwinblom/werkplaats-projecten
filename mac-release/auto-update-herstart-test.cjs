@@ -9,7 +9,7 @@ const {_electron}=require(process.env.PLAYWRIGHT_MODULE),assert=require('node:as
   proc.stderr?.on('data',chunk=>process.stderr.write(chunk));
   const p=await app.firstWindow();p.setDefaultTimeout(20000);p.on('dialog',d=>void d.dismiss().catch(()=>{}));
   p.on('pageerror',error=>console.error('Paginafout:',error.message));
-  await p.locator('#projecten-start').waitFor({state:'visible'});await p.locator('[data-start-action=close]').click();
+  await p.locator('#projecten-start').waitFor({state:'visible'});
   await p.getByRole('button',{name:'Nieuw project of sjabloon'}).click();await p.locator('#modal [name=name]').fill('Fictief onbewaard project');
   await app.evaluate(({dialog})=>{globalThis.updateAntwoord=0;globalThis.updateVragen=0;dialog.showMessageBoxSync=()=>{globalThis.updateVragen++;return globalThis.updateAntwoord}});
   console.log('Start ondertekende updateproef met onbewaard formulier');
@@ -25,5 +25,5 @@ const {_electron}=require(process.env.PLAYWRIGHT_MODULE),assert=require('node:as
    if(v===nextVersion&&match){reopened=Number(match[1]);break}await new Promise(r=>setTimeout(r,500));
   }
   assert.ok(reopened,'Nieuwe versie is geïnstalleerd en opnieuw geopend');console.log('PASS ondertekende app beschermt invoer, installeert update en opent opnieuw');
- }finally{if(reopened)try{process.kill(reopened,'SIGTERM')}catch{};if(proc.exitCode===null)proc.kill('SIGKILL');await fs.rm(profile,{recursive:true,force:true})}
+ }finally{if(reopened)try{process.kill(reopened,'SIGTERM')}catch{};if(proc.exitCode===null){proc.kill('SIGKILL');await Promise.race([new Promise(r=>proc.once('exit',r)),new Promise(r=>setTimeout(r,3000))])}await fs.rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:200}).catch(error=>console.error('Proefprofiel opruimen:',error.message))}
 })().catch(error=>{console.error(error);process.exitCode=1});

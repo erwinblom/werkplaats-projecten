@@ -104,9 +104,13 @@ jobs:
           xcrun notarytool store-credentials FMT-CI --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_NOTARY_PASSWORD" --keychain "$keychain"
           unset APPLE_ID APPLE_TEAM_ID APPLE_NOTARY_PASSWORD
           version=$(node -p "require('./tool-config.json').version")
-          python3 mac-release/notariseer.py --app readback/Projecten/Projecten.app --zip "releases/projecten-$version-mac-arm64-proef.zip" --signer-module "$RUNNER_TEMP/tools/node_modules/@electron/osx-sign/dist/index.js" --keychain "$keychain" --profile FMT-CI
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/tools/node_modules/playwright-core"
-          python3 mac-release/controle.py check "releases/projecten-$version-mac-arm64-proef.zip"
+          if [ "$GITHUB_REF" = refs/heads/main ]; then
+            python3 mac-release/notariseer.py --app readback/Projecten/Projecten.app --zip "releases/projecten-$version-mac-arm64-proef.zip" --signer-module "$RUNNER_TEMP/tools/node_modules/@electron/osx-sign/dist/index.js" --keychain "$keychain" --profile FMT-CI
+            python3 mac-release/controle.py check "releases/projecten-$version-mac-arm64-proef.zip"
+          else
+            node mac-release/onderteken.mjs readback/Projecten/Projecten.app "$RUNNER_TEMP/tools/node_modules/@electron/osx-sign/dist/index.js" "$keychain"
+          fi
           python3 mac-release/auto-update-proef-voorbereiden.py readback/Projecten/Projecten.app "$RUNNER_TEMP/auto-update-proef"
           node mac-release/onderteken.mjs "$RUNNER_TEMP/auto-update-proef/oud/Projecten.app" "$RUNNER_TEMP/tools/node_modules/@electron/osx-sign/dist/index.js" "$keychain"
           node mac-release/onderteken.mjs "$RUNNER_TEMP/auto-update-proef/nieuw/Projecten.app" "$RUNNER_TEMP/tools/node_modules/@electron/osx-sign/dist/index.js" "$keychain"
