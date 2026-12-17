@@ -2,12 +2,12 @@
 (() => {
   const shell=window.WerkplaatsSettings.forDialog(document.querySelector('dialog.wp-instellingen'));
   const panel=document.createElement('section');
-  WerkplaatsPanels.updates(panel,{
+  const updates=WerkplaatsPanels.updates(panel,{
     name:document.body.dataset.feedbackTool,
     downloaded:'Sluit de tool en open de uitgepakte map. Sleep de tool naar Programma’s, kies Vervang en open de nieuwe versie.',
     async request(version) {
       const response=await fetch('/api/tool-update', version ? {
-        method:'POST', headers:{'content-type':'application/json'},body:JSON.stringify({version}), signal:AbortSignal.timeout(610000)
+        method:'POST', headers:{'content-type':'application/json'},body:JSON.stringify({version,install:true}), signal:AbortSignal.timeout(610000)
       } : {cache:'no-store',signal:AbortSignal.timeout(30000)});
       const result=await response.json();
       if(!response.ok) throw Error(result.error||'Probeer het opnieuw.');
@@ -23,13 +23,13 @@
   notice.hidden=true;
   const message=document.createElement('span');
   const open=document.createElement('button');
-  open.type='button';open.textContent='Bekijk update';
+  open.type='button';open.textContent='Installeer update';
   const close=document.createElement('button');
   close.type='button';close.textContent='Sluiten';close.setAttribute('aria-label','Updatemelding sluiten');
   let available='',dismissed='';
   open.addEventListener('click',()=>{
     notice.hidden=true;shell.open('updates');
-    panel.querySelector('button')?.click();
+    void updates.installUpdate(available);
   });
   close.addEventListener('click',()=>{dismissed=available;notice.hidden=true;});
   notice.append(message,open,close);document.body.append(notice);

@@ -14,7 +14,7 @@ if app.exists():raise SystemExit('Uitvoer bestaat al: '+str(app))
 subprocess.run(['ditto',str(runtime),str(app)],check=True)
 resources=app/'Contents/Resources';shutil.rmtree(resources/'app',ignore_errors=True)
 (resources/'default_app.asar').unlink(missing_ok=True)
-explicit=['main.cjs','store.cjs','window-preload.cjs','window-controls.cjs','permission.cjs','gh-auth.cjs','privefeedback-server.cjs','tool-updates.cjs','tool-config.json','package.json','content','LICENSE','MERKEN.md','THIRD-PARTY-NOTICES.md','ELECTRON-LICENSE','CHROMIUM-LICENSES.html','GH-LICENSE']
+explicit=['main.cjs','store.cjs','window-preload.cjs','window-controls.cjs','permission.cjs','gh-auth.cjs','privefeedback-server.cjs','tool-updates.cjs','automatisch-bijwerken.cjs','tool-config.json','package.json','content','LICENSE','MERKEN.md','THIRD-PARTY-NOTICES.md','ELECTRON-LICENSE','CHROMIUM-LICENSES.html','GH-LICENSE']
 for name in explicit:
  src=root/name;dest=resources/'app'/name
  if name=='CHROMIUM-LICENSES.html' and not src.exists():src=runtime.parent/name.replace('CHROMIUM-LICENSES.html','LICENSES.chromium.html')

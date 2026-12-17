@@ -4,6 +4,10 @@ Je projecten, taken, materiaal, besluiten en planning op één plek. Maak een pr
 
 Ik maakte dit met AI omdat ik het zelf nodig had. Ik ben geen programmeur en geen designer. Door mijn tools te delen wil ik laten zien wat er nu mogelijk is en je inspireren om zelf aan de slag te gaan. Gebruik dit als vertrekpunt: bouw erop voort en maak het naar je eigen maat.
 
+## Projecten 0.2.10 · Automatisch bijwerken
+
+Bij een beschikbare update start de knop in de melding de gecontroleerde installatie. Bij onbewaard werk kun je eerst terug naar je formulier; na bevestiging opent Projecten opnieuw. GitHub blijft de bron van de download.
+
 ## Projecten 0.2.9 · Updatemelding
 
 Projecten meldt tijdens gebruik een beschikbare update en opent met één klik Instellingen → Updates. Zonder verbinding blijft de controle stil; downloaden blijft je eigen keuze.

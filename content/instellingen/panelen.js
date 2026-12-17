@@ -132,19 +132,22 @@
     async function run(target) {
       if(check.disabled) return;
       check.disabled=download.disabled=true;
-      status.textContent=target?'Downloaden…':'Controleren…';
+      status.textContent=target?'Update voorbereiden…':'Controleren…';
+      if(target){version=target;download.textContent='Probeer update opnieuw';}
       download.hidden=!target; access.hidden=true;
       try {
         const result=await request(target);
         if(result.state==='available') {
-          version=result.version;status.textContent=name+' '+version+' is beschikbaar.';download.textContent='Download '+name+' '+version;download.hidden=false;
+          version=result.version;status.textContent=name+' '+version+' is beschikbaar.';download.textContent='Installeer '+name+' '+version;download.hidden=false;
         } else if(result.state==='current') status.textContent='Je gebruikt de nieuwste versie van '+name+'.';
+        else if(result.state==='installing') {download.hidden=false;download.textContent='Update installeren';status.textContent='De update is klaar. Bewaar je werk; de app sluit en opent opnieuw.';}
         else if(result.state==='downloaded') {download.hidden=true;status.textContent=result.name+' staat in Downloads. '+downloaded;}
         else if(result.state==='access') {status.textContent='Gebruik een GitHub-account met toegang tot de privé-uitgaven van '+name+' en controleer opnieuw.';access.hidden=false;onAccess?.(access);}
         else throw Error(result.error||'Onbekend antwoord.');
       } catch(error) {status.textContent=error.message||'Controleer je verbinding en probeer het opnieuw.';}
       finally {check.disabled=download.disabled=false;}
     }
+    access.installUpdate=target=>{version=target;return run(target)};
     return access;
   }
   function github(root, action) {

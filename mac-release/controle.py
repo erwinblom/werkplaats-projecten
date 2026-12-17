@@ -97,13 +97,27 @@ def verify(package):
 
 def main(args):
     require(args and args[0] in ("check", "publiceer"), "Gebruik check PAKKET of publiceer TAG PAKKET [overige releaseargumenten].")
-    files = [Path(arg).resolve() for arg in args[1:] if arg.endswith((".zip", ".dmg")) and Path(arg).is_file()]
+    updates = [Path(arg).resolve() for arg in args[1:] if arg.endswith("-mac-arm64-update.zip") and Path(arg).is_file()]
+    files = [Path(arg).resolve() for arg in args[1:] if arg.endswith((".zip", ".dmg")) and not arg.endswith("-mac-arm64-update.zip") and Path(arg).is_file()]
     require(len(files) == 1, "Geef precies één Mac-installatiepakket op.")
     package = files[0]
     before = digest(package)
     version = verify(package)
     require(before == digest(package), "Pakket is tijdens de controle gewijzigd.")
     if args[0] == "publiceer":
+        require(len(updates) == 1, "Het afzonderlijke updatepakket ontbreekt.")
+        update = updates[0]
+        update_hash = digest(update)
+        with tempfile.TemporaryDirectory(prefix="werkplaats-update-") as temp:
+            subprocess.run(["ditto", "-x", "-k", update, temp], check=True)
+            entries = list(Path(temp).iterdir())
+            require(len(entries) == 1 and entries[0].name == "Projecten.app" and entries[0].is_dir() and not entries[0].is_symlink(), "Onverwachte update-inhoud.")
+            info = plistlib.loads((entries[0] / "Contents/Info.plist").read_bytes())
+            require(info.get("CFBundleIdentifier") == "nl.fastmovingtargets.tool.projecten" and info.get("CFBundleShortVersionString") == version and info.get("CFBundleVersion") == version, "Update-app en installatieversie verschillen.")
+            subprocess.run(["codesign", "--verify", "--deep", "--strict", entries[0]], check=True)
+            subprocess.run(["xcrun", "stapler", "validate", entries[0]], check=True)
+            subprocess.run(["spctl", "--assess", "--type", "execute", entries[0]], check=True)
+        require(update_hash == digest(update), "Updatepakket is tijdens de controle gewijzigd.")
         require(re.search(r"(?<![\d.])" + re.escape(version) + r"(?![\d.])", args[1]), "Tag en appversie verschillen.")
         subprocess.run(["gh", "release", "create", *args[1:]], check=True)
     print(f"{package.name} gecontroleerd · SHA-256 {before}", flush=True)

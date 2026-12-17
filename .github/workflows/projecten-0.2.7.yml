@@ -1,4 +1,4 @@
-name: Projecten 0.2.9 voor Apple Silicon
+name: Projecten 0.2.10 voor Apple Silicon
 on:
   push:
     branches: [main]
@@ -50,7 +50,7 @@ jobs:
           ditto -x -k gh.zip cli
           GH_BINARY="$PWD/cli/gh_2.102.1_macOS_arm64/bin/gh" ELECTRON_APP="$PWD/runtime/Electron.app" npm run build:mac
           python3 scripts/package.py
-          ditto -x -k releases/projecten-0.2.9-mac-arm64-proef.zip readback
+          ditto -x -k releases/projecten-0.2.10-mac-arm64-proef.zip readback
           app=readback/Projecten/Projecten.app
           codesign --verify --deep --strict "$app"
           cmp assets/projecten.icns "$app/Contents/Resources/projecten.icns"
@@ -107,6 +107,11 @@ jobs:
           python3 mac-release/notariseer.py --app readback/Projecten/Projecten.app --zip "releases/projecten-$version-mac-arm64-proef.zip" --signer-module "$RUNNER_TEMP/tools/node_modules/@electron/osx-sign/dist/index.js" --keychain "$keychain" --profile FMT-CI
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/tools/node_modules/playwright-core"
           python3 mac-release/controle.py check "releases/projecten-$version-mac-arm64-proef.zip"
+          python3 mac-release/auto-update-proef-voorbereiden.py readback/Projecten/Projecten.app "$RUNNER_TEMP/auto-update-proef"
+          node mac-release/onderteken.mjs "$RUNNER_TEMP/auto-update-proef/oud/Projecten.app" "$RUNNER_TEMP/tools/node_modules/@electron/osx-sign/dist/index.js" "$keychain"
+          node mac-release/onderteken.mjs "$RUNNER_TEMP/auto-update-proef/nieuw/Projecten.app" "$RUNNER_TEMP/tools/node_modules/@electron/osx-sign/dist/index.js" "$keychain"
+          ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/auto-update-proef/nieuw/Projecten.app" "$RUNNER_TEMP/auto-update-proef/nieuwe-app.zip"
+          node mac-release/auto-update-herstart-test.cjs "$RUNNER_TEMP/auto-update-proef/oud/Projecten.app" "$RUNNER_TEMP/auto-update-proef/nieuwe-app.zip"
       - name: Publiceer en controleer beide downloads
         if: ${{ github.ref == 'refs/heads/main' }}
         env:
@@ -114,9 +119,10 @@ jobs:
         run: |
           set -euo pipefail
           cd releases
-          tag=v0.2.9-proef
-          shasum -a 256 projecten-0.2.9-mac-arm64-proef.zip > projecten-0.2.9-mac-arm64-proef.zip.sha256.txt
-          PLAYWRIGHT_MODULE="$RUNNER_TEMP/tools/node_modules/playwright-core" python3 "$GITHUB_WORKSPACE/mac-release/controle.py" publiceer "$tag" projecten-0.2.9-mac-arm64-proef.zip projecten-0.2.9-mac-arm64-proef.zip.sha256.txt --target "$GITHUB_SHA" --prerelease --title "Projecten 0.2.9 · Mac met Apple Silicon" --notes "Bij een onbewaard formulier kun je bij afsluiten teruggaan of bewust sluiten. Het startscherm, Hints en wegklikbare Hulp zijn afzonderlijk uit te zetten via Instellingen → Hulp. Pak de zip uit en sleep Projecten naar Programma’s. Maak voor een update een reservekopie. Ondertekend met Developer ID en genotariseerd door Apple."
+          tag=v0.2.10-proef
+          shasum -a 256 projecten-0.2.10-mac-arm64-proef.zip > projecten-0.2.10-mac-arm64-proef.zip.sha256.txt
+          shasum -a 256 projecten-0.2.10-mac-arm64-update.zip > projecten-0.2.10-mac-arm64-update.zip.sha256.txt
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/tools/node_modules/playwright-core" python3 "$GITHUB_WORKSPACE/mac-release/controle.py" publiceer "$tag" projecten-0.2.10-mac-arm64-proef.zip projecten-0.2.10-mac-arm64-proef.zip.sha256.txt projecten-0.2.10-mac-arm64-update.zip projecten-0.2.10-mac-arm64-update.zip.sha256.txt --target "$GITHUB_SHA" --prerelease --title "Projecten 0.2.10 · Mac met Apple Silicon" --notes "Bij een onbewaard formulier kun je bij afsluiten teruggaan of bewust sluiten. Het startscherm, Hints en wegklikbare Hulp zijn afzonderlijk uit te zetten via Instellingen → Hulp. Pak de zip uit en sleep Projecten naar Programma’s. Maak voor een update een reservekopie. Ondertekend met Developer ID en genotariseerd door Apple."
           gh release download "$tag" -D controle
           cd controle
           for file in *.sha256.txt; do shasum -a 256 -c "$file"; done

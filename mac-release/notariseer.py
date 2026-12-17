@@ -55,6 +55,9 @@ def main():
         run('xcrun', 'stapler', 'validate', app)
         run('spctl', '--assess', '--type', 'execute', app)
         run('codesign', '--verify', '--deep', '--strict', app)
+        update_archive = archive.parent / f'{tool}-{version}-mac-arm64-update.zip'
+        update_temp = temp / update_archive.name
+        run('ditto', '-c', '-k', '--sequesterRsrc', '--keepParent', app, update_temp)
         install = temp / (name + ' installeren')
         install.mkdir()
         run('ditto', app, install / app.name)
@@ -64,6 +67,7 @@ def main():
         run('ditto', '-c', '-k', '--sequesterRsrc', '--keepParent', install, result_zip)
         # Publish/replace the locally signed ZIP only after the complete Apple path succeeds.
         os.replace(result_zip, archive)
+        os.replace(update_temp, update_archive)
 
 
 if __name__ == '__main__':

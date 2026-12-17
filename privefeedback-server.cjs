@@ -21,7 +21,7 @@ function makeServer(root,request=github,options={}){root=path.resolve(root);cons
    const origin=req.headers.origin,site=req.headers['sec-fetch-site'];if((origin&&origin!=='http://'+address)||(site&&site!=='same-origin')||(req.method==='POST'&&origin!=='http://'+address))return send(403,{error:'Ongeldige herkomst.'});
    if(!options.updates||!['GET','POST'].includes(req.method))return send(404,{error:'Updatecontrole niet beschikbaar.'});
    let input={};if(req.method==='POST'){if(!(req.headers['content-type']||'').startsWith('application/json'))return send(415,{error:'Ongeldig formaat.'});let raw='';for await(const chunk of req){raw+=chunk;if(Buffer.byteLength(raw)>256)return send(413,{error:'Ongeldige versie.'});}try{input=JSON.parse(raw)}catch{return send(400,{error:'Ongeldige versie.'})}}
-   try{return send(200,await options.updates().run(req.method,input))}catch(e){return send(502,{error:e.message||'Updatecontrole mislukt.'})}
+   try{const updates=options.updates();if(req.method==='POST'&&input.install===true){if(!options.install)return send(404,{error:'Automatisch installeren is niet beschikbaar.'});return send(200,await options.install(input.version,updates))}return send(200,await updates.run(req.method,input))}catch(e){return send(502,{error:e.message||'Updatecontrole mislukt.'})}
   }
   if(u.pathname==='/api/privefeedback/login'){
    const origin=req.headers.origin,site=req.headers['sec-fetch-site'];if((origin&&origin!=='http://'+address)||(site&&site!=='same-origin')||(req.method==='POST'&&origin!=='http://'+address))return send(403,{error:'Ongeldige herkomst.'});
