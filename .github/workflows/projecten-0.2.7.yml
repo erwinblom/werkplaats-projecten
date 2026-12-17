@@ -23,10 +23,10 @@ jobs:
           mkdir -p "$RUNNER_TEMP/runtime" old new
           cp mac-release/package.json mac-release/package-lock.json "$RUNNER_TEMP/runtime/"
           npm ci --prefix "$RUNNER_TEMP/runtime" --no-audit --no-fund
-          gh release download v0.2.8-proef -p 'projecten-0.2.8-mac-arm64-proef.zip*' -D old
-          gh release download v0.2.9-proef -p 'projecten-0.2.9-mac-arm64-proef.zip*' -D new
+          gh release download v0.2.9-proef -p 'projecten-0.2.9-mac-arm64-proef.zip*' -D old
+          gh release download v0.2.10-proef -p 'projecten-0.2.10-mac-arm64-proef.zip*' -D new
           (cd old && shasum -a 256 -c *.sha256*)
           (cd new && shasum -a 256 -c *.sha256*)
-          ditto -x -k old/projecten-0.2.8-mac-arm64-proef.zip old
+          ditto -x -k old/projecten-0.2.9-mac-arm64-proef.zip old
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/runtime/node_modules/playwright-core"
-          node upgrade-proef.cjs "old/Projecten installeren/Projecten.app/Contents/MacOS/Electron" new/projecten-0.2.9-mac-arm64-proef.zip
+          node upgrade-proef.cjs "old/Projecten installeren/Projecten.app/Contents/MacOS/Electron" new/projecten-0.2.10-mac-arm64-proef.zip
