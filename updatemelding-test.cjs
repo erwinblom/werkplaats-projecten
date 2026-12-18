@@ -17,6 +17,8 @@ const {_electron}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
   console.log('App herladen; wacht op melding');
   const notice=page.locator('.wi-update-notice');await notice.waitFor({state:'visible'});
   assert.match(await notice.innerText(),/v9\.9\.9-proef/);
+  const border=await notice.evaluate(e=>{const s=getComputedStyle(e);return {color:s.borderTopColor,width:s.borderTopWidth};});assert.deepEqual(border,{color:'rgb(197, 29, 23)',width:'2px'});
+  if(process.env.CH846_SCREEN_DIR){await page.setViewportSize({width:1100,height:800});await page.screenshot({path:path.join(process.env.CH846_SCREEN_DIR,'projecten-desktop.png')});await page.setViewportSize({width:390,height:844});await page.waitForFunction(()=>innerWidth===390);await page.screenshot({path:path.join(process.env.CH846_SCREEN_DIR,'projecten-smal.png')});}
   await notice.getByRole('button',{name:'Installeer update'}).click();
   await page.getByRole('tab',{name:'Updates',exact:true}).waitFor();
   assert.equal(await notice.isVisible(),false);

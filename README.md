@@ -1,5 +1,9 @@
 # Projecten
 
+## Projecten 0.2.11 · Updatemelding
+
+De melding van een beschikbare update heeft een dunne rode rand. De bediening en opslag blijven gelijk.
+
 Je projecten, taken, materiaal, besluiten en planning op één plek. Maak een project, kies je volgende stap en pak na een onderbreking snel de draad op.
 
 Ik maakte dit met AI omdat ik het zelf nodig had. Ik ben geen programmeur en geen designer. Door mijn tools te delen wil ik laten zien wat er nu mogelijk is en je inspireren om zelf aan de slag te gaan. Gebruik dit als vertrekpunt: bouw erop voort en maak het naar je eigen maat.

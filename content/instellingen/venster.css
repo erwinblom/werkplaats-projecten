@@ -62,7 +62,7 @@ dialog.wp-instellingen .wi-feedback [data-question] {display:block}
 
 .wp-instellingen .wi-maker{display:block;color:#555;font:12px/1.4 Arial,Helvetica,sans-serif;margin-top:3px}.wp-instellingen .wi-head h2{margin-bottom:0}
 
-.wi-update-notice {position:fixed;right:16px;bottom:16px;z-index:10000;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);padding:10px 12px;border:1px solid #aaa;background:#fff;color:#202020;box-shadow:0 4px 16px #0002;font:14px/1.35 Arial,Helvetica,sans-serif}
+.wi-update-notice {position:fixed;right:16px;bottom:16px;z-index:10000;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);padding:10px 12px;border:2px solid #c51d17;background:#fff;color:#202020;box-shadow:0 4px 16px #0002;font:14px/1.35 Arial,Helvetica,sans-serif}
 .wi-update-notice[hidden] {display:none!important}
 .wi-update-notice button {border:1px solid #aaa;background:#fff;color:#202020;padding:5px 8px;cursor:pointer;font:inherit}
 .wi-update-notice button:focus-visible {outline:3px solid #385989;outline-offset:2px}
